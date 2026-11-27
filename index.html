@@ -1,62 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#063f32">
+<meta name="theme-color" content="#063b30">
+
 <title>MATARIA MARKET | سوق ماتاريا</title>
+
 <meta name="description" content="سوق ماتاريا الإلكتروني يجمع البائعين والمشترين في محافظة الدقهلية.">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+
 :root{
-  --green:#075342;
-  --dark:#063b30;
-  --light:#eaf3ed;
-  --gold:#c5a66b;
-  --text:#202d27;
-  --muted:#78847d;
-  --bg:#f8faf8;
-  --white:#fff;
-  --border:#e8eee9;
+--green:#075342;
+--dark:#063b30;
+--light:#eaf3ed;
+--gold:#c5a66b;
+--text:#202d27;
+--muted:#78847d;
+--bg:#f8faf8;
+--white:#fff;
+--border:#e8eee9;
 }
-body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+}
+
 button,input{font:inherit}
 button{cursor:pointer;border:0}
 a{text-decoration:none;color:inherit}
 .container{width:92%;max-width:1180px;margin:auto}
 
 .topbar{
-  background:var(--dark);
-  color:#e9f2ec;
-  text-align:center;
-  padding:8px;
-  font-size:12px;
+background:var(--dark);
+color:#e9f2ec;
+text-align:center;
+padding:9px;
+font-size:12px;
 }
+
 header{
-  background:white;
-  padding:14px 4%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  box-shadow:0 3px 18px #00000008;
-  position:sticky;
-  top:0;
-  z-index:10;
+background:white;
+padding:14px 4%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+box-shadow:0 3px 18px #00000008;
+position:sticky;
+top:0;
+z-index:10;
 }
+
 .logo-wrap{display:flex;align-items:center;gap:10px}
+
 .logo-mark{
-  width:47px;height:47px;
-  border-radius:14px;
-  display:grid;place-items:center;
-  color:white;
-  background:linear-gradient(145deg,#0c765b,#063b30);
-  font-size:25px;font-weight:900;
+width:47px;
+height:47px;
+border-radius:14px;
+display:grid;
+place-items:center;
+color:white;
+background:linear-gradient(145deg,#0c765b,#063b30);
+font-size:25px;
+font-weight:900;
 }
+
 .logo{font-size:19px;font-weight:900;color:var(--green)}
 .logo small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+
 .actions{display:flex;gap:8px}
 .btn{border-radius:10px;padding:11px 14px;font-weight:bold}
 .green{background:var(--green);color:white}
@@ -64,437 +80,674 @@ header{
 .gold{background:var(--gold);color:#263328}
 
 .hero{
-  margin-top:25px;
-  min-height:335px;
-  padding:42px 5%;
-  background:
-    radial-gradient(circle at 85% 20%,#ffffff12 0 3px,transparent 4px),
-    linear-gradient(115deg,#052f27,#075342 60%,#11745a);
-  color:white;
-  border-radius:22px;
-  display:flex;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
-  box-shadow:0 16px 35px #063b3020;
+margin-top:25px;
+min-height:335px;
+padding:42px 5%;
+background:
+radial-gradient(circle at 85% 20%,#ffffff12 0 3px,transparent 4px),
+linear-gradient(115deg,#052f27,#075342 60%,#11745a);
+color:white;
+border-radius:22px;
+display:flex;
+align-items:center;
+position:relative;
+overflow:hidden;
+box-shadow:0 16px 35px #063b3020;
 }
+
 .hero:after{
-  content:"م";
-  position:absolute;
-  left:5%;
-  top:-90px;
-  font-size:360px;
-  line-height:1;
-  font-weight:900;
-  color:#ffffff0a;
+content:"م";
+position:absolute;
+left:5%;
+top:-90px;
+font-size:360px;
+line-height:1;
+font-weight:900;
+color:#ffffff0a;
 }
+
 .hero-content{max-width:620px;position:relative;z-index:1}
+
 .hero-label{
-  display:inline-block;
-  border:1px solid #d9c18a88;
-  color:#f0d9a8;
-  border-radius:30px;
-  padding:6px 14px;
-  font-size:12px;
-  margin-bottom:15px;
+display:inline-block;
+border:1px solid #d9c18a88;
+color:#f0d9a8;
+border-radius:30px;
+padding:6px 14px;
+font-size:12px;
+margin-bottom:15px;
 }
+
 .hero h1{font-size:clamp(27px,5vw,43px);line-height:1.5;margin-bottom:10px}
 .hero h1 span{color:#e2c68e}
 .hero p{line-height:2;color:#e0eee6;font-size:14px;margin-bottom:22px}
+
 .hero-buttons{display:flex;gap:10px;flex-wrap:wrap}
 .hero-buttons a{padding:12px 19px;border-radius:10px;font-size:13px;font-weight:bold}
 .hero-primary{background:var(--gold);color:#243329}
 .hero-secondary{border:1px solid #ffffff80;color:white}
 
 .search{
-  display:flex;
-  max-width:650px;
-  background:white;
-  padding:5px;
-  border-radius:11px;
-  gap:5px;
-  margin-top:20px;
+display:flex;
+max-width:650px;
+background:white;
+padding:5px;
+border-radius:11px;
+gap:5px;
+margin-top:20px;
 }
+
 .search input{flex:1;min-width:0;border:0;outline:0;padding:12px;color:var(--text)}
 .search button{padding:10px 18px}
 
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.benefits{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-top:20px;
+}
+
 .benefit{
-  background:white;border:1px solid var(--border);
-  border-radius:13px;padding:15px;
-  display:flex;align-items:center;gap:10px;
+background:white;
+border:1px solid var(--border);
+border-radius:13px;
+padding:15px;
+display:flex;
+align-items:center;
+gap:10px;
 }
+
 .benefit-icon{
-  width:42px;height:42px;border-radius:12px;
-  display:grid;place-items:center;
-  background:var(--light);font-size:21px;
+width:42px;height:42px;
+border-radius:12px;
+display:grid;
+place-items:center;
+background:var(--light);
+font-size:21px;
 }
+
 .benefit strong{display:block;font-size:12px}
 .benefit small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
 
 .section{margin-top:38px}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px;gap:10px}
+
+.heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:17px;
+gap:10px;
+}
+
 .heading h2{font-size:21px;color:var(--dark)}
 .heading p{font-size:11px;color:var(--muted);margin-top:5px}
 
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.categories{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:13px;
+}
+
 .category{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:19px 8px;
-  text-align:center;
-  cursor:pointer;
-  transition:.2s;
-  display:block;
+background:white;
+border:1px solid var(--border);
+border-radius:15px;
+padding:19px 8px;
+text-align:center;
+transition:.2s;
+display:block;
 }
+
 .category:hover{
-  transform:translateY(-4px);
-  border-color:#b6d0c1;
-  box-shadow:0 9px 24px #0000000c;
+transform:translateY(-4px);
+border-color:#b6d0c1;
+box-shadow:0 9px 24px #0000000c;
 }
+
 .category span{
-  width:57px;height:57px;
-  border-radius:17px;
-  background:var(--light);
-  display:grid;place-items:center;
-  margin:0 auto 11px;
-  font-size:27px;
+width:57px;height:57px;
+border-radius:17px;
+background:var(--light);
+display:grid;
+place-items:center;
+margin:0 auto 11px;
+font-size:27px;
 }
+
 .category h3{font-size:13px;color:var(--text)}
 
 .ads-box{
-  background:linear-gradient(120deg,#eef5ef,#e5f0e8);
-  border:1px solid #dce9df;
-  border-radius:17px;
-  padding:23px;
-}
-.ads-heading{display:flex;align-items:center;gap:12px;margin-bottom:15px}
-.ads-icon{
-  width:45px;height:45px;border-radius:13px;
-  background:white;display:grid;place-items:center;font-size:22px;
-}
-.ads-heading h2{font-size:18px;color:var(--dark)}
-.ads-heading p{font-size:11px;color:var(--muted);margin-top:4px}
-.ads-empty{
-  background:#ffffffb8;
-  border:1px dashed #c5d8c9;
-  border-radius:12px;
-  text-align:center;
-  padding:22px;
-  font-size:12px;
-  line-height:2;
-  color:var(--muted);
+background:linear-gradient(120deg,#eef5ef,#e5f0e8);
+border:1px solid #dce9df;
+border-radius:17px;
+padding:23px;
 }
 
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.ads-heading{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+
+.ads-icon{
+width:45px;height:45px;border-radius:13px;
+background:white;display:grid;place-items:center;font-size:22px;
+}
+
+.ads-heading h2{font-size:18px;color:var(--dark)}
+.ads-heading p{font-size:11px;color:var(--muted);margin-top:4px}
+
+.ads-empty{
+background:#ffffffb8;
+border:1px dashed #c5d8c9;
+border-radius:12px;
+text-align:center;
+padding:22px;
+font-size:12px;
+line-height:2;
+color:var(--muted);
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+}
+
 .product{
-  background:white;border:1px solid var(--border);
-  border-radius:15px;overflow:hidden;
-  cursor:pointer;transition:.2s;
+background:white;
+border:1px solid var(--border);
+border-radius:15px;
+overflow:hidden;
+transition:.2s;
 }
-.product:hover{transform:translateY(-3px);box-shadow:0 8px 22px #0000000c}
+
+.product:hover{
+transform:translateY(-3px);
+box-shadow:0 8px 22px #0000000c;
+}
+
 .product-image{
-  height:175px;background:#eef4ef;
-  display:grid;place-items:center;
-  color:var(--green);font-size:45px;
+height:175px;
+background:#eef4ef;
+display:grid;
+place-items:center;
+color:var(--green);
+font-size:45px;
+overflow:hidden;
+position:relative;
 }
+
 .product-image img{width:100%;height:100%;object-fit:cover}
+
+.demo-label{
+position:absolute;
+top:10px;
+right:10px;
+background:#fff3d9;
+color:#805d1e;
+padding:5px 9px;
+border-radius:20px;
+font-size:10px;
+}
+
 .product-info{padding:14px}
 .product-info h3{font-size:14px;line-height:1.7;margin-bottom:8px}
+
 .price{font-weight:900;color:var(--green);font-size:18px}
+.old-price{font-size:11px;color:#999;text-decoration:line-through;margin-right:7px}
+
 .store{font-size:11px;color:var(--muted);margin-top:8px}
+
 .open-product{
-  display:block;width:100%;margin-top:12px;
-  padding:11px;border-radius:9px;
-  background:var(--green);color:white;font-weight:bold;
+display:block;
+width:100%;
+margin-top:12px;
+padding:11px;
+border-radius:9px;
+background:var(--green);
+color:white;
+font-weight:bold;
 }
+
 .empty{
-  grid-column:1/-1;
-  background:white;border:1px dashed #cbdcd1;
-  border-radius:15px;padding:30px;
-  text-align:center;color:var(--muted);line-height:2;
+grid-column:1/-1;
+background:white;
+border:1px dashed #cbdcd1;
+border-radius:15px;
+padding:30px;
+text-align:center;
+color:var(--muted);
+line-height:2;
 }
 
 .seller-banner{
-  margin-top:38px;
-  background:linear-gradient(110deg,#102f25,#075342);
-  color:white;border-radius:17px;padding:25px;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;
+margin-top:38px;
+background:linear-gradient(110deg,#102f25,#075342);
+color:white;
+border-radius:17px;
+padding:25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
 }
+
 .seller-banner h2{font-size:20px}
 .seller-banner p{font-size:12px;color:#d5e4dc;line-height:1.8;margin-top:6px}
 .seller-banner button{background:var(--gold);color:#243329}
 
 footer{
-  margin-top:48px;background:#092f27;
-  color:white;padding:32px 5%;line-height:2;
+margin-top:48px;
+background:#092f27;
+color:white;
+padding:32px 5%;
+line-height:2;
 }
+
 .footer-content{
-  max-width:1180px;margin:auto;
-  display:grid;grid-template-columns:2fr 1fr 1fr;gap:25px;
+max-width:1180px;
+margin:auto;
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:25px;
 }
+
 footer h3{font-size:15px;color:#e2c68e;margin-bottom:10px}
 footer p,footer a{font-size:12px;color:#c9ded4}
 .footer-links{display:grid;gap:7px}
+
 .copyright{
-  max-width:1180px;margin:25px auto 0;
-  padding-top:15px;border-top:1px solid #ffffff20;
-  text-align:center;color:#b6c8bd;font-size:10px;
+max-width:1180px;
+margin:25px auto 0;
+padding-top:15px;
+border-top:1px solid #ffffff20;
+text-align:center;
+color:#b6c8bd;
+font-size:10px;
 }
 
 @media(max-width:750px){
-  .categories{grid-template-columns:repeat(3,1fr)}
-  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .benefits{grid-template-columns:1fr}
-  .footer-content{grid-template-columns:1fr 1fr}
-  .footer-about{grid-column:1/-1}
+.categories{grid-template-columns:repeat(3,1fr)}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.benefits{grid-template-columns:1fr}
+.footer-content{grid-template-columns:1fr 1fr}
+.footer-about{grid-column:1/-1}
 }
+
 @media(max-width:520px){
-  header{padding:12px 4%}
-  .logo{font-size:15px}
-  .logo-mark{width:42px;height:42px}
-  .btn{padding:9px;font-size:11px}
-  .hero{padding:28px 18px;min-height:320px}
-  .hero p{font-size:12px}
-  .categories{grid-template-columns:repeat(2,1fr);gap:10px}
-  .category{padding:16px 6px}
-  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .product-image{height:135px}
-  .product-info{padding:10px}
-  .product-info h3{font-size:12px}
-  .price{font-size:16px}
-  .seller-banner{align-items:flex-start;flex-direction:column}
-  .heading h2{font-size:19px}
+header{padding:12px 4%}
+.logo{font-size:15px}
+.logo-mark{width:42px;height:42px}
+.btn{padding:9px;font-size:11px}
+.hero{padding:28px 18px;min-height:320px}
+.hero p{font-size:12px}
+.categories{grid-template-columns:repeat(2,1fr);gap:10px}
+.category{padding:16px 6px}
+.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product-image{height:135px}
+.product-info{padding:10px}
+.product-info h3{font-size:12px}
+.price{font-size:16px}
+.seller-banner{align-items:flex-start;flex-direction:column}
+.heading h2{font-size:19px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="topbar">سوق واحد يجمع البائع والمشتري في محافظة الدقهلية</div>
+<div class="topbar">
+سوق واحد يجمع البائع والمشتري في محافظة الدقهلية
+</div>
 
 <header>
-  <div class="logo-wrap">
-    <div class="logo-mark">م</div>
-    <div class="logo">MATARIA MARKET<small>سوق ماتاريا الإلكتروني</small></div>
-  </div>
+<div class="logo-wrap">
+<div class="logo-mark">م</div>
+<div class="logo">
+MATARIA MARKET
+<small>سوق ماتاريا الإلكتروني</small>
+</div>
+</div>
 
-  <div class="actions">
-    <button class="btn soft" onclick="alert('نظام الحسابات قيد التجهيز')">حسابي</button>
-    <button class="btn green" onclick="alert('تسجيل البائعين قيد التجهيز')">ابدأ البيع</button>
-  </div>
+<div class="actions">
+<button class="btn soft" onclick="showComingSoon()">حسابي</button>
+<button class="btn green" onclick="showComingSoon()">ابدأ البيع</button>
+</div>
 </header>
 
 <main class="container">
 
 <section class="hero">
-  <div class="hero-content">
-    <div class="hero-label">أهلاً بيك في سوق ماتاريا</div>
-    <h1>كل اللي بتدور عليه<br><span>في سوق واحد</span></h1>
-    <p>اكتشف منتجات ومتاجر البائعين في محافظة الدقهلية، وابحث بسهولة عن اللي محتاجه.</p>
+<div class="hero-content">
 
-    <div class="hero-buttons">
-      <a class="hero-primary" href="#categories">اكتشف الأقسام</a>
-      <a class="hero-secondary" href="#seller">ابدأ البيع</a>
-    </div>
+<div class="hero-label">أهلاً بيك في سوق ماتاريا</div>
 
-    <div class="search">
-      <input id="searchInput" type="search" placeholder="بتدور على إيه؟">
-      <button class="btn green" onclick="searchProducts()">بحث</button>
-    </div>
-  </div>
+<h1>كل اللي بتدور عليه<br><span>في سوق واحد</span></h1>
+
+<p>
+اكتشف منتجات ومتاجر البائعين في محافظة الدقهلية،
+وابحث بسهولة عن اللي محتاجه.
+</p>
+
+<div class="hero-buttons">
+<a class="hero-primary" href="#categories">اكتشف الأقسام</a>
+<a class="hero-secondary" href="#seller">ابدأ البيع</a>
+</div>
+
+<div class="search">
+<input id="searchInput" type="search" placeholder="بتدور على إيه؟">
+<button class="btn green" onclick="searchProducts()">بحث</button>
+</div>
+
+</div>
 </section>
 
 <section class="benefits">
-  <div class="benefit">
-    <div class="benefit-icon">🏪</div>
-    <div><strong>متاجر مستقلة</strong><small>كل بائع له متجره الخاص</small></div>
-  </div>
-  <div class="benefit">
-    <div class="benefit-icon">📍</div>
-    <div><strong>سوق الدقهلية</strong><small>تصفح منتجات المحافظة</small></div>
-  </div>
-  <div class="benefit">
-    <div class="benefit-icon">🤝</div>
-    <div><strong>تواصل مباشر</strong><small>اتفق مع البائع على التفاصيل</small></div>
-  </div>
+
+<div class="benefit">
+<div class="benefit-icon">🏪</div>
+<div>
+<strong>متاجر مستقلة</strong>
+<small>كل بائع له متجره الخاص</small>
+</div>
+</div>
+
+<div class="benefit">
+<div class="benefit-icon">📍</div>
+<div>
+<strong>سوق الدقهلية</strong>
+<small>تصفح منتجات المحافظة</small>
+</div>
+</div>
+
+<div class="benefit">
+<div class="benefit-icon">🤝</div>
+<div>
+<strong>تواصل مباشر</strong>
+<small>اتفق مع البائع على التفاصيل</small>
+</div>
+</div>
+
 </section>
 
 <section class="section" id="categories">
-  <div class="heading">
-    <div>
-      <h2>تسوق حسب القسم</h2>
-      <p>اختار القسم اللي بتدور فيه</p>
-    </div>
-  </div>
-  <div class="categories" id="categoriesList"></div>
+
+<div class="heading">
+<div>
+<h2>تسوق حسب القسم</h2>
+<p>اختار القسم اللي بتدور فيه</p>
+</div>
+</div>
+
+<div class="categories" id="categoriesList"></div>
+
 </section>
 
 <section class="section" id="ads">
-  <div class="ads-box">
-    <div class="ads-heading">
-      <div class="ads-icon">📢</div>
-      <div>
-        <h2>إعلانات الدقهلية</h2>
-        <p>إعلانات وأخبار تهم أهل المحافظة</p>
-      </div>
-    </div>
-    <div class="ads-empty">
-      لا توجد إعلانات منشورة حاليًا.<br>
-      ستظهر هنا الإعلانات التي تديرها إدارة سوق ماتاريا.
-    </div>
-  </div>
+
+<div class="ads-box">
+<div class="ads-heading">
+<div class="ads-icon">📢</div>
+<div>
+<h2>إعلانات الدقهلية</h2>
+<p>إعلانات وأخبار تهم أهل المحافظة</p>
+</div>
+</div>
+
+<div class="ads-empty">
+لا توجد إعلانات منشورة حاليًا.<br>
+ستظهر هنا الإعلانات التي تديرها إدارة سوق ماتاريا.
+</div>
+
+</div>
 </section>
 
 <section class="seller-banner" id="seller">
-  <div>
-    <h2>عندك محل أو منتجات؟</h2>
-    <p>أنشئ متجرك واعرض منتجاتك لعملاء من كل أنحاء الدقهلية.</p>
-  </div>
-  <button class="btn" onclick="alert('نظام إنشاء المتاجر قيد التجهيز')">افتح متجرك</button>
+
+<div>
+<h2>عندك محل أو منتجات؟</h2>
+<p>أنشئ متجرك واعرض منتجاتك لعملاء من كل أنحاء الدقهلية.</p>
+</div>
+
+<button class="btn" onclick="showComingSoon()">افتح متجرك</button>
+
 </section>
 
 <section class="section" id="productsSection">
-  <div class="heading">
-    <div>
-      <h2 id="productsHeading">أحدث المنتجات</h2>
-      <p>منتجات البائعين المعروضة في السوق</p>
-    </div>
-  </div>
-  <div class="products" id="products"></div>
+
+<div class="heading">
+<div>
+<h2 id="productsHeading">أحدث المنتجات</h2>
+<p>منتجات البائعين المعروضة في السوق</p>
+</div>
+</div>
+
+<div class="products" id="products"></div>
+
 </section>
 
 </main>
 
 <footer>
-  <div class="footer-content">
-    <div class="footer-about">
-      <h3>MATARIA MARKET | سوق ماتاريا</h3>
-      <p>سوق ماتاريا منصة تجمع البائعين والمشترين في محافظة الدقهلية، وتساعد كل بائع على عرض منتجاته من خلال متجر مستقل.</p>
-    </div>
-    <div>
-      <h3>روابط مهمة</h3>
-      <div class="footer-links">
-        <a href="#categories">الأقسام</a>
-        <a href="#productsSection">المنتجات</a>
-        <a href="#ads">إعلانات الدقهلية</a>
-      </div>
-    </div>
-    <div>
-      <h3>خدمة العملاء</h3>
-      <div class="footer-links">
-        <a href="mailto:matariamarket284@gmail.com">تواصل معنا</a>
-        <a href="#">سياسة الخصوصية</a>
-        <a href="#">الشروط والأحكام</a>
-      </div>
-    </div>
-  </div>
-  <div class="copyright">© 2026 MATARIA MARKET - جميع الحقوق محفوظة</div>
+
+<div class="footer-content">
+
+<div class="footer-about">
+<h3>MATARIA MARKET | سوق ماتاريا</h3>
+<p>
+سوق ماتاريا منصة تجمع البائعين والمشترين في محافظة الدقهلية،
+وتساعد كل بائع على عرض منتجاته من خلال متجر مستقل.
+</p>
+</div>
+
+<div>
+<h3>روابط مهمة</h3>
+<div class="footer-links">
+<a href="#categories">الأقسام</a>
+<a href="#productsSection">المنتجات</a>
+<a href="#ads">إعلانات الدقهلية</a>
+</div>
+</div>
+
+<div>
+<h3>خدمة العملاء</h3>
+<div class="footer-links">
+<a href="mailto:matariamarket284@gmail.com">تواصل معنا</a>
+<a href="#">سياسة الخصوصية</a>
+<a href="#">الشروط والأحكام</a>
+</div>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 MATARIA MARKET - جميع الحقوق محفوظة
+</div>
+
 </footer>
 
 <script src="products.js"></script>
 
 <script>
-const MARKET_CATEGORIES = [
-  {id:"fashion",name:"ملابس وأحذية",icon:"👕"},
-  {id:"home",name:"أثاث المنزل",icon:"🛋️"},
-  {id:"electronics",name:"هواتف وأجهزة",icon:"📱"},
-  {id:"appliances",name:"أجهزة كهربائية",icon:"📺"},
-  {id:"kitchen",name:"أدوات منزلية ومطبخ",icon:"🍳"},
-  {id:"baby",name:"مستلزمات الأطفال",icon:"🧸"},
-  {id:"beauty",name:"جمال وعناية",icon:"💄"},
-  {id:"cars",name:"سيارات وقطع غيار",icon:"🚗"},
-  {id:"tools",name:"عدد ومعدات",icon:"🛠️"},
-  {id:"fruits",name:"فواكه وخضروات",icon:"🍎"},
-  {id:"fish",name:"أسماك ومجمدات",icon:"🐟"}
-];
+
+function showComingSoon(){
+alert("هذه الخدمة قيد التجهيز وسيتم تفعيلها قريبًا في سوق ماتاريا.");
+}
+
+
+/* عرض الأقسام من قاعدة البيانات */
 
 function showCategories(){
-  const area=document.getElementById("categoriesList");
 
-  area.innerHTML=MARKET_CATEGORIES.map(category=>`
-    <a class="category"
-       href="category.html?category=${encodeURIComponent(category.id)}">
-      <span>${category.icon}</span>
-      <h3>${category.name}</h3>
-    </a>
-  `).join("");
+const area=document.getElementById("categoriesList");
+
+if(typeof ED_CATEGORIES==="undefined"){
+area.innerHTML='<div class="empty">تعذر تحميل الأقسام.</div>';
+return;
 }
 
-function showProducts(list){
-  const area=document.getElementById("products");
+area.innerHTML=ED_CATEGORIES.map(category=>`
 
-  if(!Array.isArray(list)||list.length===0){
-    area.innerHTML='<div class="empty">لا توجد منتجات منشورة حاليًا.</div>';
-    return;
-  }
+<a class="category"
+href="category.html?category=${encodeURIComponent(category.id)}">
 
-  area.innerHTML=list.map(product=>{
-    const image=product.images&&product.images.length?product.images[0]:"";
-    const name=product.name||product.title||"منتج";
-    const store=product.storeName||"متجر";
-    const sellerArea=product.sellerArea||"";
-    const price=product.price??"";
+<span>${category.icon}</span>
+<h3>${escapeHTML(category.name)}</h3>
 
-    return `
-      <article class="product" onclick="openProduct('${encodeURIComponent(product.id)}')">
-        <div class="product-image">
-          ${image?`<img src="${image}" alt="${escapeHTML(name)}">`:"🛍️"}
-        </div>
-        <div class="product-info">
-          <h3>${escapeHTML(name)}</h3>
-          <div class="price">${escapeHTML(String(price))} جنيه</div>
-          <div class="store">🏪 ${escapeHTML(store)}</div>
-          <div class="store">📍 ${escapeHTML(sellerArea)}</div>
-          <button class="open-product" type="button">عرض المنتج</button>
-        </div>
-      </article>
-    `;
-  }).join("");
+</a>
+
+`).join("");
+
 }
+
+
+/* حماية النصوص */
 
 function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[char]);
+
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+})[char]);
+
 }
+
+
+/* عرض المنتجات */
+
+function showProducts(list){
+
+const area=document.getElementById("products");
+
+if(!Array.isArray(list)||list.length===0){
+
+area.innerHTML='<div class="empty">لا توجد منتجات مطابقة حاليًا.</div>';
+return;
+
+}
+
+area.innerHTML=list.map(product=>{
+
+const image=product.images&&product.images.length
+?product.images[0]
+:"";
+
+const name=product.name||"منتج";
+const store=product.storeName||"متجر";
+const sellerArea=product.sellerArea||"الدقهلية";
+const price=product.price??"";
+
+return `
+
+<article class="product">
+
+<div class="product-image">
+
+${image
+?`<img src="${escapeHTML(image)}" alt="${escapeHTML(name)}">`
+:"🛍️"}
+
+${product.status==="demo"
+?'<span class="demo-label">عرض تجريبي</span>'
+:""}
+
+</div>
+
+<div class="product-info">
+
+<h3>${escapeHTML(name)}</h3>
+
+<div class="price">
+${escapeHTML(String(price))} جنيه
+
+${product.oldPrice&&product.oldPrice>product.price
+?`<span class="old-price">${escapeHTML(String(product.oldPrice))} جنيه</span>`
+:""}
+
+</div>
+
+<div class="store">🏪 ${escapeHTML(store)}</div>
+<div class="store">📍 ${escapeHTML(sellerArea)}</div>
+
+<button class="open-product"
+onclick="openProduct('${encodeURIComponent(product.id)}')">
+
+عرض المنتج
+
+</button>
+
+</div>
+
+</article>
+
+`;
+
+}).join("");
+
+}
+
+
+/* فتح تفاصيل المنتج */
 
 function openProduct(id){
-  window.location.href="product.html?id="+id;
+
+window.location.href="product.html?id="+id;
+
 }
+
+
+/* البحث في المنتجات */
 
 function searchProducts(){
-  const value=document.getElementById("searchInput").value.trim();
 
-  if(!value){
-    document.getElementById("productsHeading").textContent="أحدث المنتجات";
-    showProducts(Array.isArray(ED_PRODUCTS)?ED_PRODUCTS:[]);
-    return;
-  }
+const value=document.getElementById("searchInput").value.trim();
 
-  const results=typeof ED_searchProducts==="function"
-    ? ED_searchProducts(value)
-    : [];
+if(!value){
 
-  document.getElementById("productsHeading").textContent="نتائج البحث";
-  showProducts(results);
-  document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
+document.getElementById("productsHeading").textContent="أحدث المنتجات";
+showProducts(ED_PRODUCTS);
+return;
+
 }
 
+const results=typeof ED_searchProducts==="function"
+?ED_searchProducts(value)
+:[];
+
+document.getElementById("productsHeading").textContent="نتائج البحث";
+
+showProducts(results);
+
+document.getElementById("productsSection")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+
+/* البحث بزر Enter */
+
 document.getElementById("searchInput").addEventListener("keydown",event=>{
-  if(event.key==="Enter") searchProducts();
+
+if(event.key==="Enter")searchProducts();
+
 });
+
+
+/* تشغيل الصفحة */
 
 showCategories();
 
-if(typeof ED_PRODUCTS!=="undefined" && Array.isArray(ED_PRODUCTS)){
-  showProducts(ED_PRODUCTS);
+if(typeof ED_PRODUCTS!=="undefined"&&Array.isArray(ED_PRODUCTS)){
+
+showProducts(ED_PRODUCTS);
+
 }else{
-  document.getElementById("products").innerHTML=
-    '<div class="empty">تعذر تحميل بيانات المنتجات. تأكد من وجود ملف products.js.</div>';
+
+document.getElementById("products").innerHTML=
+'<div class="empty">تعذر تحميل المنتجات. تأكد من وجود ملف products.js.</div>';
+
 }
+
 </script>
 
 </body>
