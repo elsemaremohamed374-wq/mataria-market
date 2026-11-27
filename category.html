@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -8,91 +9,63 @@
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Tahoma,Arial,sans-serif;
- background:#f5f8f6;
- color:#18352b;
-}
-header{
- background:linear-gradient(135deg,#075b40,#087c55);
- color:white;
- padding:22px 16px;
-}
+body{margin:0;font-family:Tahoma,Arial;background:#f5f8f6;color:#18352b}
+header{background:linear-gradient(135deg,#075b40,#087c55);color:white;padding:18px}
 .container{max-width:1100px;margin:auto;padding:18px}
-header h1{margin:0 0 8px;font-size:25px}
-header p{margin:0;color:#e2f4eb}
-.back{
- display:inline-block;
- margin-top:15px;
- color:white;
- text-decoration:none;
- background:#ffffff22;
- padding:9px 15px;
- border-radius:9px;
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0;color:#e2f4eb}
+.back{display:inline-block;margin-top:12px;color:white;text-decoration:none;background:#ffffff22;padding:9px 15px;border-radius:9px}
+
+.banner{
+ position:relative;
+ height:230px;
+ border-radius:18px;
+ overflow:hidden;
+ margin-bottom:22px;
+ background:linear-gradient(120deg,#064b36,#087c55);
+ box-shadow:0 5px 18px #0002;
 }
-.heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- flex-wrap:wrap;
- gap:10px;
- margin:10px 0 18px;
+.banner img{
+ width:100%;height:100%;object-fit:cover;
 }
+.banner:after{
+ content:"";
+ position:absolute;inset:0;
+ background:linear-gradient(90deg,transparent,#003c2bc9);
+}
+.bannerText{
+ position:absolute;z-index:2;right:25px;top:50%;
+ transform:translateY(-50%);
+ color:white;max-width:70%;
+}
+.bannerText small{color:#e9c875;font-size:13px}
+.bannerText h2{font-size:27px;margin:10px 0}
+.bannerText p{font-size:14px;margin:0}
+
+.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
 .heading h2{margin:0;font-size:21px}
 #count{color:#668276;font-size:13px}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
- gap:14px;
-}
-.card{
- background:white;
- border:1px solid #e5eee8;
- border-radius:14px;
- overflow:hidden;
- box-shadow:0 3px 12px #153b2810;
-}
-.card img{
- width:100%;
- height:155px;
- object-fit:cover;
- background:#edf3ef;
-}
+.demo{background:#fff5df;color:#8b6418;padding:10px 13px;border-radius:9px;font-size:12px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.card{background:white;border:1px solid #e5eee8;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #153b2810}
+.card img{width:100%;height:155px;object-fit:cover;background:#edf3ef}
 .info{padding:12px}
 .info h3{font-size:15px;margin:0 0 9px}
 .price{color:#087c55;font-weight:bold;margin-bottom:10px}
 .store{font-size:12px;color:#718078;margin-bottom:12px}
-.open{
- display:block;
- text-align:center;
- text-decoration:none;
- background:#087c55;
- color:white;
- padding:10px;
- border-radius:9px;
- font-size:13px;
-}
-.empty{
- background:white;
- padding:25px;
- border-radius:12px;
- text-align:center;
- color:#718078;
-}
-.demo{
- background:#fff5df;
- color:#8b6418;
- padding:10px 13px;
- border-radius:9px;
- font-size:12px;
- margin-bottom:16px;
+.open{display:block;text-align:center;text-decoration:none;background:#087c55;color:white;padding:10px;border-radius:9px;font-size:13px}
+.empty{background:white;padding:25px;border-radius:12px;text-align:center;color:#718078}
+
+@media(max-width:600px){
+ .banner{height:190px}
+ .bannerText{right:16px;max-width:85%}
+ .bannerText h2{font-size:22px}
+ .bannerText p{font-size:12px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="container">
   <h1>سوق ماتاريا</h1>
@@ -102,58 +75,128 @@ header p{margin:0;color:#e2f4eb}
 </header>
 
 <main class="container">
+
+ <section class="banner">
+  <img id="bannerImage" src="" alt="بانر القسم">
+  <div class="bannerText">
+   <small>تسوق من محلات ماتاريا</small>
+   <h2 id="bannerTitle">أهلاً بك في القسم</h2>
+   <p id="bannerDescription">اكتشف أفضل المنتجات والعروض</p>
+  </div>
+ </section>
+
  <div class="heading">
   <h2 id="categoryTitle">منتجات القسم</h2>
   <span id="count"></span>
  </div>
 
  <div class="demo">المنتجات المعروضة حاليًا تجريبية، وسيتم ربط بيانات البائعين لاحقًا.</div>
-
  <div id="productsGrid" class="grid"></div>
 </main>
 
 <script src="products.js"></script>
-
 <script>
-const params = new URLSearchParams(location.search);
-const categoryId = params.get("category");
+const params=new URLSearchParams(location.search);
+const categoryId=params.get("category");
 
-const category = ED_CATEGORIES.find(c => c.id === categoryId);
+const banners={
+ fashion:{
+  title:"ملابس وأحذية",
+  desc:"اكتشف أحدث الملابس والأحذية",
+  image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400"
+ },
+ home:{
+  title:"أثاث المنزل",
+  desc:"كل ما يجعل بيتك أجمل",
+  image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1400"
+ },
+ electronics:{
+  title:"هواتف وأجهزة",
+  desc:"اكتشف عالم التكنولوجيا",
+  image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1400"
+ },
+ appliances:{
+  title:"أجهزة كهربائية",
+  desc:"أجهزة تساعدك في كل يوم",
+  image:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1400"
+ },
+ kitchen:{
+  title:"أدوات منزلية ومطبخ",
+  desc:"كل احتياجات مطبخك في مكان واحد",
+  image:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1400"
+ },
+ baby:{
+  title:"مستلزمات الأطفال",
+  desc:"منتجات متنوعة للعائلة",
+  image:"https://images.unsplash.com/photo-1519689680058-324335c77eba?w=1400"
+ },
+ beauty:{
+  title:"جمال وعناية",
+  desc:"منتجات العناية والجمال",
+  image:"https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1400"
+ },
+ cars:{
+  title:"سيارات وقطع غيار",
+  desc:"احتياجات سيارتك في مكان واحد",
+  image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1400"
+ },
+ tools:{
+  title:"عدد ومعدات",
+  desc:"أدوات ومعدات لمختلف الاستخدامات",
+  image:"https://images.unsplash.com/photo-1504148455328-c376907d081c?w=1400"
+ },
+ fruits:{
+  title:"فواكه وخضروات",
+  desc:"منتجات طازجة من تجار منطقتك",
+  image:"https://images.unsplash.com/photo-1542838132-92c53300491e?w=1400"
+ },
+ fish:{
+  title:"أسماك ومجمدات",
+  desc:"اختيارات متنوعة من الأسماك والمجمدات",
+  image:"https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=1400"
+ }
+};
 
-const title = document.getElementById("categoryTitle");
-const grid = document.getElementById("productsGrid");
-const count = document.getElementById("count");
+const category=ED_CATEGORIES.find(c=>c.id===categoryId);
+const title=document.getElementById("categoryTitle");
+const grid=document.getElementById("productsGrid");
+const count=document.getElementById("count");
 
-if (!category) {
- title.textContent = "القسم غير موجود";
- grid.innerHTML = '<div class="empty">القسم المطلوب غير موجود. ارجع للسوق واختر قسمًا آخر.</div>';
-} else {
- title.textContent = category.name;
+if(!category){
+ title.textContent="القسم غير موجود";
+ grid.innerHTML='<div class="empty">القسم المطلوب غير موجود. ارجع للسوق واختر قسمًا آخر.</div>';
+ document.querySelector(".banner").style.display="none";
+}else{
+ const banner=banners[categoryId]||{
+  title:category.name,
+  desc:"اكتشف منتجات القسم",
+  image:""
+ };
 
- const products = ED_getCategoryProducts(categoryId);
+ document.getElementById("bannerTitle").textContent=banner.title;
+ document.getElementById("bannerDescription").textContent=banner.desc;
+ document.getElementById("bannerImage").src=banner.image;
+ document.getElementById("bannerImage").alt=banner.title;
 
- count.textContent = products.length + " منتج";
+ title.textContent=category.name;
+ const products=ED_getCategoryProducts(categoryId);
+ count.textContent=products.length+" منتج";
 
- if (!products.length) {
-  grid.innerHTML = '<div class="empty">لا توجد منتجات في هذا القسم حاليًا.</div>';
- } else {
-  grid.innerHTML = products.map(product => {
-   const store = ED_getStore(product.sellerId);
-   const image = product.images && product.images.length
-    ? product.images[0]
-    : "";
+ if(!products.length){
+  grid.innerHTML='<div class="empty">لا توجد منتجات في هذا القسم حاليًا.</div>';
+ }else{
+  grid.innerHTML=products.map(product=>{
+   const store=ED_getStore(product.sellerId);
+   const image=product.images&&product.images.length?product.images[0]:"";
 
    return `
     <article class="card">
-     <img src="${image}" alt="${product.name}"
-      onerror="this.style.display='none'">
+     <img src="${image}" alt="${product.name}" onerror="this.style.display='none'">
      <div class="info">
       <h3>${product.name}</h3>
       <div class="price">${product.price} جنيه</div>
-      <div class="store">${store ? store.name : "متجر محلي"}</div>
-      <a class="open" href="product.html?id=${encodeURIComponent(product.id)}">
-       عرض المنتج
-      </a>
+      <div class="store">${store?store.name:"متجر محلي"}</div>
+      <a class="open" href="product.html?id=${encodeURIComponent(product.id)}">عرض المنتج</a>
      </div>
     </article>
    `;
@@ -161,7 +204,5 @@ if (!category) {
  }
 }
 </script>
-
 </body>
-                     </html>
-                     
+</html>
