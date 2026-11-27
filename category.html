@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087c55">
+<title>أقسام سوق ماتاريا</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f5f8f6;
+ color:#18352b;
+}
+header{
+ background:linear-gradient(135deg,#075b40,#087c55);
+ color:white;
+ padding:22px 16px;
+}
+.container{max-width:1100px;margin:auto;padding:18px}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;color:#e2f4eb}
+.back{
+ display:inline-block;
+ margin-top:15px;
+ color:white;
+ text-decoration:none;
+ background:#ffffff22;
+ padding:9px 15px;
+ border-radius:9px;
+}
+.heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:10px 0 18px;
+}
+.heading h2{margin:0;font-size:21px}
+#count{color:#668276;font-size:13px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+ gap:14px;
+}
+.card{
+ background:white;
+ border:1px solid #e5eee8;
+ border-radius:14px;
+ overflow:hidden;
+ box-shadow:0 3px 12px #153b2810;
+}
+.card img{
+ width:100%;
+ height:155px;
+ object-fit:cover;
+ background:#edf3ef;
+}
+.info{padding:12px}
+.info h3{font-size:15px;margin:0 0 9px}
+.price{color:#087c55;font-weight:bold;margin-bottom:10px}
+.store{font-size:12px;color:#718078;margin-bottom:12px}
+.open{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ background:#087c55;
+ color:white;
+ padding:10px;
+ border-radius:9px;
+ font-size:13px;
+}
+.empty{
+ background:white;
+ padding:25px;
+ border-radius:12px;
+ text-align:center;
+ color:#718078;
+}
+.demo{
+ background:#fff5df;
+ color:#8b6418;
+ padding:10px 13px;
+ border-radius:9px;
+ font-size:12px;
+ margin-bottom:16px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container">
+  <h1>سوق ماتاريا</h1>
+  <p>اكتشف منتجات التجار في منطقتك</p>
+  <a class="back" href="index.html">← العودة للسوق</a>
+ </div>
+</header>
+
+<main class="container">
+ <div class="heading">
+  <h2 id="categoryTitle">منتجات القسم</h2>
+  <span id="count"></span>
+ </div>
+
+ <div class="demo">المنتجات المعروضة حاليًا تجريبية، وسيتم ربط بيانات البائعين لاحقًا.</div>
+
+ <div id="productsGrid" class="grid"></div>
+</main>
+
+<script src="products.js"></script>
+
+<script>
+const params = new URLSearchParams(location.search);
+const categoryId = params.get("category");
+
+const category = ED_CATEGORIES.find(c => c.id === categoryId);
+
+const title = document.getElementById("categoryTitle");
+const grid = document.getElementById("productsGrid");
+const count = document.getElementById("count");
+
+if (!category) {
+ title.textContent = "القسم غير موجود";
+ grid.innerHTML = '<div class="empty">القسم المطلوب غير موجود. ارجع للسوق واختر قسمًا آخر.</div>';
+} else {
+ title.textContent = category.name;
+
+ const products = ED_getCategoryProducts(categoryId);
+
+ count.textContent = products.length + " منتج";
+
+ if (!products.length) {
+  grid.innerHTML = '<div class="empty">لا توجد منتجات في هذا القسم حاليًا.</div>';
+ } else {
+  grid.innerHTML = products.map(product => {
+   const store = ED_getStore(product.sellerId);
+   const image = product.images && product.images.length
+    ? product.images[0]
+    : "";
+
+   return `
+    <article class="card">
+     <img src="${image}" alt="${product.name}"
+      onerror="this.style.display='none'">
+     <div class="info">
+      <h3>${product.name}</h3>
+      <div class="price">${product.price} جنيه</div>
+      <div class="store">${store ? store.name : "متجر محلي"}</div>
+      <a class="open" href="product.html?id=${encodeURIComponent(product.id)}">
+       عرض المنتج
+      </a>
+     </div>
+    </article>
+   `;
+  }).join("");
+ }
+}
+</script>
+
+</body>
+                     </html>
+                     
