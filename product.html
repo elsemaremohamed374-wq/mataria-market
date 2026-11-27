@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087c55">
+<title>تفاصيل المنتج | MATARIA MARKET</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#087c55;
+  --dark:#07583f;
+  --light:#eaf7f0;
+  --text:#18352b;
+  --muted:#78877f;
+  --bg:#f5f8f6;
+}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
+header{
+  background:white;padding:16px 5%;display:flex;
+  justify-content:space-between;align-items:center;
+  box-shadow:0 2px 12px #00000009
+}
+.logo{font-size:19px;font-weight:900;color:var(--green)}
+.logo small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.container{width:92%;max-width:1100px;margin:25px auto}
+.back{color:var(--green);text-decoration:none;font-weight:bold;font-size:14px}
+.product-layout{
+  display:grid;grid-template-columns:1.05fr 1fr;gap:25px;margin-top:20px
+}
+.card{
+  background:white;border:1px solid #edf1ee;
+  border-radius:18px;padding:20px
+}
+.main-image{
+  width:100%;height:350px;object-fit:contain;
+  background:#f4f8f5;border-radius:13px
+}
+.thumbnails{display:flex;gap:10px;margin-top:12px;overflow:auto}
+.thumb{
+  width:65px;height:65px;flex-shrink:0;border-radius:9px;
+  border:2px solid #e5eee8;object-fit:cover;background:#f4f8f5
+}
+.thumb.active{border-color:var(--green)}
+.product-title{font-size:25px;line-height:1.6;margin-bottom:10px}
+.location{font-size:13px;color:var(--muted);margin:12px 0}
+.price{font-size:29px;font-weight:900;color:var(--green);margin:20px 0}
+.old-price{text-decoration:line-through;color:#999;font-size:15px;margin-right:8px}
+.stock{color:var(--green);font-size:13px;font-weight:bold}
+.description{line-height:2;color:#52645b;font-size:14px;margin-top:18px}
+.divider{height:1px;background:#edf1ee;margin:20px 0}
+.seller{display:flex;align-items:center;gap:13px}
+.avatar{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--light);display:grid;place-items:center;font-size:25px
+}
+.seller-info h3{font-size:15px;margin-bottom:5px}
+.seller-info p{font-size:12px;color:var(--muted)}
+.quantity{display:flex;align-items:center;gap:15px;margin:18px 0}
+.quantity button{
+  width:37px;height:37px;border-radius:9px;
+  background:var(--light);color:var(--green);font-size:20px
+}
+.quantity span{font-weight:bold;font-size:18px}
+.buy-btn,.contact-btn,.favorite-btn{
+  width:100%;padding:15px;border-radius:11px;font-weight:bold;margin-top:10px
+}
+.buy-btn{background:var(--green);color:white}
+.contact-btn{background:var(--light);color:var(--green)}
+.favorite-btn{background:white;border:1px solid #dce9e0;color:var(--text)}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:13px}
+.details{margin-top:25px}
+.details h2{font-size:19px;margin-bottom:15px}
+.details p{line-height:2;color:#52645b;font-size:14px}
+footer{
+  background:#123d30;color:white;text-align:center;
+  padding:27px 10px;margin-top:40px;line-height:2
+}
+footer p{font-size:12px;color:#c9ded4}
+.modal{
+  display:none;position:fixed;inset:0;background:#0008;
+  z-index:30;align-items:center;justify-content:center;padding:15px
+}
+.modal-content{
+  background:white;width:100%;max-width:440px;
+  border-radius:17px;padding:22px;max-height:90vh;overflow:auto
+}
+.modal-content h2{font-size:20px;margin-bottom:15px}
+.field{margin:13px 0}
+.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+.field input,.field textarea{
+  width:100%;padding:12px;border:1px solid #dce6df;
+  border-radius:9px;outline-color:var(--green)
+}
+.field textarea{min-height:75px;resize:vertical}
+.modal-actions{display:flex;gap:9px;margin-top:15px}
+.modal-actions button{flex:1;padding:12px;border-radius:9px;font-weight:bold}
+.cancel{background:#edf1ee;color:#46564d}
+.confirm{background:var(--green);color:white}
+@media(max-width:700px){
+  .product-layout{grid-template-columns:1fr;gap:15px}
+  .main-image{height:280px}
+  .product-title{font-size:21px}
+  .card{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    MATARIA MARKET
+    <small>سوق ماتاريا الإلكتروني</small>
+  </div>
+  <a href="index.htm" class="back">الرئيسية ←</a>
+</header>
+
+<main class="container">
+
+  <a href="index.htm" class="back">← العودة للسوق</a>
+
+  <div class="product-layout">
+
+    <section class="card">
+      <img id="mainImage" class="main-image"
+        src="https://placehold.co/600x500/eaf7f0/087c55?text=Product+Image"
+        alt="صورة المنتج">
+
+      <div class="thumbnails">
+        <img class="thumb active"
+          src="https://placehold.co/600x500/eaf7f0/087c55?text=Product+Image"
+          onclick="changeImage(this)">
+        <img class="thumb"
+          src="https://placehold.co/600x500/f1f5f2/087c55?text=Product+2"
+          onclick="changeImage(this)">
+        <img class="thumb"
+          src="https://placehold.co/600x500/eaf7f0/087c55?text=Product+3"
+          onclick="changeImage(this)">
+      </div>
+    </section>
+
+    <section class="card">
+
+      <h1 class="product-title" id="productName">اسم المنتج هنا</h1>
+
+      <p class="location">📍 محافظة الدقهلية</p>
+
+      <div class="price">
+        <span id="productPrice">500</span> جنيه
+        <span class="old-price" id="oldPrice">600 جنيه</span>
+      </div>
+
+      <p class="stock">● متاح للطلب - يحتاج تأكيد البائع</p>
+
+      <p class="description" id="productDescription">
+        هنا يظهر وصف المنتج ومميزاته وتفاصيله.
+      </p>
+
+      <div class="divider"></div>
+
+      <div class="seller">
+        <div class="avatar">🏪</div>
+        <div class="seller-info">
+          <h3 id="sellerName">اسم المتجر</h3>
+          <p>متجر على MATARIA MARKET</p>
+          <p>⭐ التقييمات ستظهر بعد تفعيل نظام التقييم</p>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <h3>الكمية المطلوبة</h3>
+
+      <div class="quantity">
+        <button onclick="changeQuantity(-1)">−</button>
+        <span id="quantity">1</span>
+        <button onclick="changeQuantity(1)">+</button>
+      </div>
+
+      <button class="buy-btn" onclick="openOrder()">
+        🛒 شراء المنتج
+      </button>
+
+      <button class="contact-btn" onclick="contactSeller()">
+        التواصل مع البائع
+      </button>
+
+      <button class="favorite-btn" onclick="favoriteProduct()">
+        ♡ أضف للمفضلة
+      </button>
+
+      <p class="note">
+        إرسال الطلب لا يعني إتمام البيع أو الدفع.
+        البائع سيتواصل معك لتأكيد توافر المنتج والاتفاق على الاستلام.
+      </p>
+
+    </section>
+
+  </div>
+
+  <section class="card details">
+    <h2>تفاصيل المنتج</h2>
+    <p id="detailsText">
+      تفاصيل ومواصفات المنتج ستظهر هنا بعد إضافة بياناته من لوحة البائع.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <h3>MATARIA MARKET</h3>
+  <p>سوق ماتاريا الإلكتروني - محافظة الدقهلية</p>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- نموذج طلب الشراء -->
+<div class="modal" id="orderModal">
+  <div class="modal-content">
+    <h2>إرسال طلب شراء</h2>
+    <p class="note">اكتب بياناتك حتى يتمكن البائع من التواصل معك.</p>
+
+    <div class="field">
+      <label>الاسم بالكامل</label>
+      <input id="buyerName" type="text" placeholder="اكتب اسمك">
+    </div>
+
+    <div class="field">
+      <label>رقم الهاتف</label>
+      <input id="buyerPhone" type="tel" placeholder="رقم للتواصل">
+    </div>
+
+    <div class="field">
+      <label>المنطقة أو المركز</label>
+      <input id="buyerArea" type="text" placeholder="مثال: المطرية">
+    </div>
+
+    <div class="field">
+      <label>عنوان الاستلام</label>
+      <textarea id="buyerAddress" placeholder="اكتب عنوان الاستلام"></textarea>
+    </div>
+
+    <label class="note">
+      <input type="checkbox" id="privacyConsent">
+      أوافق على مشاركة بيانات التواصل والاستلام مع البائع لغرض متابعة الطلب.
+    </label>
+
+    <div class="modal-actions">
+      <button class="cancel" onclick="closeOrder()">إلغاء</button>
+      <button class="confirm" onclick="submitOrder()">إرسال الطلب</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let quantity = 1;
+
+function changeQuantity(amount) {
+  quantity = Math.max(1, quantity + amount);
+  document.getElementById("quantity").textContent = quantity;
+}
+
+function changeImage(element) {
+  document.getElementById("mainImage").src = element.src;
+
+  document.querySelectorAll(".thumb").forEach(img => {
+    img.classList.remove("active");
+  });
+
+  element.classList.add("active");
+}
+
+function openOrder() {
+  document.getElementById("orderModal").style.display = "flex";
+}
+
+function closeOrder() {
+  document.getElementById("orderModal").style.display = "none";
+}
+
+function submitOrder() {
+  const name = document.getElementById("buyerName").value.trim();
+  const phone = document.getElementById("buyerPhone").value.trim();
+  const area = document.getElementById("buyerArea").value.trim();
+  const address = document.getElementById("buyerAddress").value.trim();
+  const consent = document.getElementById("privacyConsent").checked;
+
+  if (!name || !phone || !area || !address) {
+    alert("من فضلك أكمل جميع البيانات.");
+    return;
+  }
+
+  if (!/^[0-9+\s-]{8,20}$/.test(phone)) {
+    alert("من فضلك اكتب رقم هاتف صحيح.");
+    return;
+  }
+
+  if (!consent) {
+    alert("يجب الموافقة على مشاركة البيانات مع البائع لإرسال الطلب.");
+    return;
+  }
+
+  alert(
+    "تم التحقق من البيانات على هذه الصفحة، لكن نظام استقبال الطلبات لم يتم ربطه بعد.\n\nلن يتم إرسال طلب حقيقي للبائع في هذه المرحلة."
+  );
+}
+
+function contactSeller() {
+  alert("سيتم تفعيل التواصل المباشر بعد إنشاء حسابات البائعين.");
+}
+
+function favoriteProduct() {
+  alert("سيتم تفعيل المفضلة بعد إنشاء حسابات المستخدمين.");
+}
+</script>
+
+</body>
+</html>
