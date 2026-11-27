@@ -1,11 +1,35 @@
-
-/* =====================================
+/* =========================================
    MATARIA MARKET
-   Multi-Vendor Marketplace
-   Products Database - Demo Version
-===================================== */
+   MULTI-VENDOR MARKETPLACE
+   PRODUCTS DATABASE - VERSION 2.0
+========================================= */
+
+
+/* =========================================
+   1. أقسام سوق ماتاريا الموحدة
+========================================= */
+
+const ED_CATEGORIES = [
+  { id: "fashion", name: "ملابس وأحذية", icon: "👕" },
+  { id: "home", name: "أثاث المنزل", icon: "🛋️" },
+  { id: "electronics", name: "هواتف وأجهزة", icon: "📱" },
+  { id: "appliances", name: "أجهزة كهربائية", icon: "📺" },
+  { id: "kitchen", name: "أدوات منزلية ومطبخ", icon: "🍳" },
+  { id: "baby", name: "مستلزمات الأطفال", icon: "🧸" },
+  { id: "beauty", name: "جمال وعناية", icon: "💄" },
+  { id: "cars", name: "سيارات وقطع غيار", icon: "🚗" },
+  { id: "tools", name: "عدد ومعدات", icon: "🛠️" },
+  { id: "fruits", name: "فواكه وخضروات", icon: "🍎" },
+  { id: "fish", name: "أسماك ومجمدات", icon: "🐟" }
+];
+
+
+/* =========================================
+   2. قاعدة بيانات المنتجات التجريبية
+========================================= */
 
 const ED_PRODUCTS = [
+
   {
     id: "product-001",
     name: "سماعة بلوتوث لاسلكية",
@@ -22,6 +46,7 @@ const ED_PRODUCTS = [
     stock: 10,
     status: "demo"
   },
+
   {
     id: "product-002",
     name: "ساعة يد رجالي",
@@ -38,6 +63,7 @@ const ED_PRODUCTS = [
     stock: 5,
     status: "demo"
   },
+
   {
     id: "product-003",
     name: "مصباح إضاءة منزلي",
@@ -54,67 +80,63 @@ const ED_PRODUCTS = [
     stock: 15,
     status: "demo"
   }
+
 ];
 
-/* أقسام السوق */
 
-const ED_CATEGORIES = [
-  { id: "electronics", name: "إلكترونيات", icon: "📱" },
-  { id: "fashion", name: "ملابس وأزياء", icon: "👕" },
-  { id: "home", name: "المنزل والأثاث", icon: "🏠" },
-  { id: "beauty", name: "جمال وعناية", icon: "💄" },
-  { id: "tools", name: "أدوات ومعدات", icon: "🔧" },
-  { id: "cars", name: "سيارات وقطع غيار", icon: "🚗" },
-  { id: "other", name: "متنوعات", icon: "🛍️" }
-];
-
-/* بيانات المتاجر التجريبية */
+/* =========================================
+   3. بيانات المتاجر التجريبية
+========================================= */
 
 const ED_STORES = [
+
   {
     id: "seller-001",
     name: "متجر التكنولوجيا",
     area: "المطرية",
-    description: "متجر متخصص في الإلكترونيات",
+    description: "متجر متخصص في الإلكترونيات.",
     logo: "",
     rating: 0,
     status: "demo"
   },
+
   {
     id: "seller-002",
     name: "أناقة ستور",
     area: "المنزلة",
-    description: "متجر للملابس والإكسسوارات",
+    description: "متجر للملابس والإكسسوارات.",
     logo: "",
     rating: 0,
     status: "demo"
   },
+
   {
     id: "seller-003",
     name: "بيت العيلة",
     area: "المنصورة",
-    description: "منتجات وأدوات منزلية",
+    description: "منتجات وأدوات منزلية.",
     logo: "",
     rating: 0,
     status: "demo"
   }
+
 ];
 
-/* البحث عن منتج */
+
+/* =========================================
+   4. البحث عن منتج باستخدام رقمه
+========================================= */
 
 function ED_getProduct(productId) {
-  return ED_PRODUCTS.find(product => product.id === productId);
+  return ED_PRODUCTS.find(
+    product => product.id === productId
+  ) || null;
 }
 
-/* عرض منتجات بائع معين */
 
-function ED_getSellerProducts(sellerId) {
-  return ED_PRODUCTS.filter(
-    product => product.sellerId === sellerId
-  );
-}
-
-/* عرض منتجات قسم معين */
+/* =========================================
+   5. عرض منتجات قسم معين
+========================================= */
 
 function ED_getCategoryProducts(categoryId) {
   return ED_PRODUCTS.filter(
@@ -122,20 +144,95 @@ function ED_getCategoryProducts(categoryId) {
   );
 }
 
-/* البحث بالاسم */
 
-function ED_searchProducts(searchText) {
-  const text = searchText.trim().toLowerCase();
+/* =========================================
+   6. عرض منتجات بائع معين
+========================================= */
 
-  return ED_PRODUCTS.filter(product =>
-    product.name.toLowerCase().includes(text)
+function ED_getSellerProducts(sellerId) {
+  return ED_PRODUCTS.filter(
+    product => product.sellerId === sellerId
   );
 }
 
-/* توضيح حالة البيانات */
+
+/* =========================================
+   7. البحث عن متجر
+========================================= */
+
+function ED_getStore(sellerId) {
+  return ED_STORES.find(
+    store => store.id === sellerId
+  ) || null;
+}
+
+
+/* =========================================
+   8. البحث عن المنتجات بالاسم
+========================================= */
+
+function ED_searchProducts(searchText) {
+
+  const text = String(searchText || "")
+    .trim()
+    .toLowerCase();
+
+  if (!text) return [];
+
+  return ED_PRODUCTS.filter(product => {
+
+    const name = String(product.name || "").toLowerCase();
+    const description = String(product.description || "").toLowerCase();
+    const store = String(product.storeName || "").toLowerCase();
+    const area = String(product.sellerArea || "").toLowerCase();
+
+    return (
+      name.includes(text) ||
+      description.includes(text) ||
+      store.includes(text) ||
+      area.includes(text)
+    );
+
+  });
+
+}
+
+
+/* =========================================
+   9. التحقق من توفر المنتج
+========================================= */
+
+function ED_isProductAvailable(productId) {
+
+  const product = ED_getProduct(productId);
+
+  return !!(
+    product &&
+    product.stock > 0 &&
+    product.status === "active"
+  );
+
+}
+
+
+/* =========================================
+   10. حالة قاعدة البيانات
+========================================= */
 
 const ED_DATABASE_STATUS = {
+
   type: "DEMO",
+
+  version: "2.0",
+
   realDatabaseConnected: false,
-  message: "بيانات تجريبية وليست منتجات معروضة للبيع فعلياً."
+
+  productsCount: ED_PRODUCTS.length,
+
+  storesCount: ED_STORES.length,
+
+  categoriesCount: ED_CATEGORIES.length,
+
+  message: "بيانات تجريبية. لم يتم ربط قاعدة بيانات حقيقية بعد."
+
 };
