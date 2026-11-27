@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,75 +8,235 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#f5f8f6;color:#18352b}
-header{background:linear-gradient(135deg,#075b40,#087c55);color:white;padding:18px}
-.container{max-width:1100px;margin:auto;padding:18px}
-header h1{margin:0;font-size:23px}
-header p{margin:7px 0;color:#e2f4eb}
-.back{display:inline-block;margin-top:12px;color:white;text-decoration:none;background:#ffffff22;padding:9px 15px;border-radius:9px}
 
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#f5f8f6;
+ color:#18352b;
+}
+
+header{
+ background:linear-gradient(135deg,#075b40,#087c55);
+ color:white;
+ padding:12px 16px;
+}
+
+.header-content{
+ max-width:1100px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+
+header h1{
+ margin:0;
+ font-size:21px;
+}
+
+.back{
+ color:white;
+ text-decoration:none;
+ background:#ffffff20;
+ padding:9px 13px;
+ border-radius:9px;
+ font-size:13px;
+ white-space:nowrap;
+}
+
+main.container{
+ max-width:1100px;
+ margin:auto;
+ padding:10px 14px 25px;
+}
+
+/* بانر القسم */
 .banner{
  position:relative;
- height:230px;
- border-radius:18px;
+ width:100%;
+ height:240px;
+ border-radius:16px;
  overflow:hidden;
- margin-bottom:22px;
+ margin:0 0 20px;
  background:linear-gradient(120deg,#064b36,#087c55);
  box-shadow:0 5px 18px #0002;
 }
+
 .banner img{
- width:100%;height:100%;object-fit:cover;
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
 }
+
 .banner:after{
  content:"";
- position:absolute;inset:0;
- background:linear-gradient(90deg,transparent,#003c2bc9);
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,transparent 5%,#003c2bd9 100%);
+ pointer-events:none;
 }
-.bannerText{
- position:absolute;z-index:2;right:25px;top:50%;
- transform:translateY(-50%);
- color:white;max-width:70%;
-}
-.bannerText small{color:#e9c875;font-size:13px}
-.bannerText h2{font-size:27px;margin:10px 0}
-.bannerText p{font-size:14px;margin:0}
 
-.heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
-.heading h2{margin:0;font-size:21px}
-#count{color:#668276;font-size:13px}
-.demo{background:#fff5df;color:#8b6418;padding:10px 13px;border-radius:9px;font-size:12px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
-.card{background:white;border:1px solid #e5eee8;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #153b2810}
-.card img{width:100%;height:155px;object-fit:cover;background:#edf3ef}
+.bannerText{
+ position:absolute;
+ z-index:2;
+ right:25px;
+ top:50%;
+ transform:translateY(-50%);
+ color:white;
+ max-width:70%;
+}
+
+.bannerText small{
+ color:#f1d58c;
+ font-size:13px;
+}
+
+.bannerText h2{
+ font-size:29px;
+ margin:10px 0;
+}
+
+.bannerText p{
+ font-size:14px;
+ margin:0;
+ line-height:1.7;
+}
+
+.heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:10px 0 18px;
+}
+
+.heading h2{
+ margin:0;
+ font-size:21px;
+}
+
+#count{
+ color:#668276;
+ font-size:13px;
+}
+
+.demo{
+ background:#fff5df;
+ color:#8b6418;
+ padding:10px 13px;
+ border-radius:9px;
+ font-size:12px;
+ margin-bottom:16px;
+ line-height:1.7;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+ gap:14px;
+}
+
+.card{
+ background:white;
+ border:1px solid #e5eee8;
+ border-radius:14px;
+ overflow:hidden;
+ box-shadow:0 3px 12px #153b2810;
+}
+
+.card img{
+ width:100%;
+ height:155px;
+ object-fit:cover;
+ background:#edf3ef;
+}
+
 .info{padding:12px}
-.info h3{font-size:15px;margin:0 0 9px}
-.price{color:#087c55;font-weight:bold;margin-bottom:10px}
-.store{font-size:12px;color:#718078;margin-bottom:12px}
-.open{display:block;text-align:center;text-decoration:none;background:#087c55;color:white;padding:10px;border-radius:9px;font-size:13px}
-.empty{background:white;padding:25px;border-radius:12px;text-align:center;color:#718078}
+
+.info h3{
+ font-size:15px;
+ margin:0 0 9px;
+}
+
+.price{
+ color:#087c55;
+ font-weight:bold;
+ margin-bottom:10px;
+}
+
+.store{
+ font-size:12px;
+ color:#718078;
+ margin-bottom:12px;
+}
+
+.open{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ background:#087c55;
+ color:white;
+ padding:10px;
+ border-radius:9px;
+ font-size:13px;
+}
+
+.empty{
+ background:white;
+ padding:25px;
+ border-radius:12px;
+ text-align:center;
+ color:#718078;
+}
 
 @media(max-width:600px){
- .banner{height:190px}
- .bannerText{right:16px;max-width:85%}
+ header h1{font-size:18px}
+
+ main.container{
+  padding:7px 10px 20px;
+ }
+
+ .banner{
+  height:190px;
+  border-radius:12px;
+  margin-bottom:16px;
+ }
+
+ .bannerText{
+  right:16px;
+  max-width:85%;
+ }
+
  .bannerText h2{font-size:22px}
  .bannerText p{font-size:12px}
+ .bannerText small{font-size:11px}
+
+ .grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+ }
 }
 </style>
 </head>
 
 <body>
+
 <header>
- <div class="container">
+ <div class="header-content">
   <h1>سوق ماتاريا</h1>
-  <p>اكتشف منتجات التجار في منطقتك</p>
   <a class="back" href="index.html">← العودة للسوق</a>
  </div>
 </header>
 
 <main class="container">
 
- <section class="banner">
-  <img id="bannerImage" src="" alt="بانر القسم">
+ <section class="banner" id="categoryBanner">
+  <img id="bannerImage" src="" alt="صورة القسم">
   <div class="bannerText">
    <small>تسوق من محلات ماتاريا</small>
    <h2 id="bannerTitle">أهلاً بك في القسم</h2>
@@ -90,16 +249,21 @@ header p{margin:7px 0;color:#e2f4eb}
   <span id="count"></span>
  </div>
 
- <div class="demo">المنتجات المعروضة حاليًا تجريبية، وسيتم ربط بيانات البائعين لاحقًا.</div>
+ <div class="demo">
+  المنتجات المعروضة حاليًا تجريبية، وسيتم ربط بيانات البائعين لاحقًا.
+ </div>
+
  <div id="productsGrid" class="grid"></div>
+
 </main>
 
 <script src="products.js"></script>
-<script>
-const params=new URLSearchParams(location.search);
-const categoryId=params.get("category");
 
-const banners={
+<script>
+const params = new URLSearchParams(location.search);
+const categoryId = params.get("category");
+
+const banners = {
  fashion:{
   title:"ملابس وأحذية",
   desc:"اكتشف أحدث الملابس والأحذية",
@@ -157,52 +321,79 @@ const banners={
  }
 };
 
-const category=ED_CATEGORIES.find(c=>c.id===categoryId);
-const title=document.getElementById("categoryTitle");
-const grid=document.getElementById("productsGrid");
-const count=document.getElementById("count");
+const category = ED_CATEGORIES.find(c => c.id === categoryId);
+
+const title = document.getElementById("categoryTitle");
+const grid = document.getElementById("productsGrid");
+const count = document.getElementById("count");
+const banner = document.getElementById("categoryBanner");
+const bannerImage = document.getElementById("bannerImage");
 
 if(!category){
- title.textContent="القسم غير موجود";
- grid.innerHTML='<div class="empty">القسم المطلوب غير موجود. ارجع للسوق واختر قسمًا آخر.</div>';
- document.querySelector(".banner").style.display="none";
+
+ title.textContent = "القسم غير موجود";
+ grid.innerHTML = '<div class="empty">القسم المطلوب غير موجود. ارجع للسوق واختر قسمًا آخر.</div>';
+ banner.style.display = "none";
+
 }else{
- const banner=banners[categoryId]||{
+
+ const bannerData = banners[categoryId] || {
   title:category.name,
   desc:"اكتشف منتجات القسم",
   image:""
  };
 
- document.getElementById("bannerTitle").textContent=banner.title;
- document.getElementById("bannerDescription").textContent=banner.desc;
- document.getElementById("bannerImage").src=banner.image;
- document.getElementById("bannerImage").alt=banner.title;
+ document.getElementById("bannerTitle").textContent = bannerData.title;
+ document.getElementById("bannerDescription").textContent = bannerData.desc;
 
- title.textContent=category.name;
- const products=ED_getCategoryProducts(categoryId);
- count.textContent=products.length+" منتج";
+ bannerImage.src = bannerData.image;
+ bannerImage.alt = bannerData.title;
+
+ bannerImage.onerror = function(){
+  this.style.display = "none";
+ };
+
+ title.textContent = category.name;
+
+ const products = ED_getCategoryProducts(categoryId);
+
+ count.textContent = products.length + " منتج";
 
  if(!products.length){
-  grid.innerHTML='<div class="empty">لا توجد منتجات في هذا القسم حاليًا.</div>';
+
+  grid.innerHTML = '<div class="empty">لا توجد منتجات في هذا القسم حاليًا.</div>';
+
  }else{
-  grid.innerHTML=products.map(product=>{
-   const store=ED_getStore(product.sellerId);
-   const image=product.images&&product.images.length?product.images[0]:"";
+
+  grid.innerHTML = products.map(product => {
+
+   const store = ED_getStore(product.sellerId);
+
+   const image = product.images && product.images.length
+    ? product.images[0]
+    : "";
 
    return `
     <article class="card">
      <img src="${image}" alt="${product.name}" onerror="this.style.display='none'">
+
      <div class="info">
       <h3>${product.name}</h3>
       <div class="price">${product.price} جنيه</div>
-      <div class="store">${store?store.name:"متجر محلي"}</div>
-      <a class="open" href="product.html?id=${encodeURIComponent(product.id)}">عرض المنتج</a>
+      <div class="store">${store ? store.name : "متجر محلي"}</div>
+
+      <a class="open" href="product.html?id=${encodeURIComponent(product.id)}">
+       عرض المنتج
+      </a>
      </div>
     </article>
    `;
+
   }).join("");
+
  }
 }
 </script>
+
 </body>
 </html>
