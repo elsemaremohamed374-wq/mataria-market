@@ -1,61 +1,308 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#087c55">
+<meta name="theme-color" content="#063b30">
+
 <title>تفاصيل المنتج | MATARIA MARKET</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--green:#087c55;--dark:#07583f;--light:#eaf7f0;--text:#18352b;--muted:#74847c;--bg:#f5f8f6}
-body{font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+
+:root{
+--green:#075342;
+--dark:#063b30;
+--light:#eaf3ed;
+--gold:#c5a66b;
+--text:#202d27;
+--muted:#78847d;
+--bg:#f8faf8;
+--border:#e8eee9;
+}
+
+body{
+font-family:Tahoma,Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+}
+
 button,input,textarea{font:inherit}
 button{cursor:pointer;border:0}
-header{background:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px #00000008}
-.logo{font-size:19px;font-weight:900;color:var(--green)}
-.logo small{display:block;font-size:11px;color:var(--muted);margin-top:4px}
-.back{color:var(--green);text-decoration:none;font-weight:bold;font-size:13px}
-.container{width:92%;max-width:1100px;margin:25px auto}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
-.card{background:white;border:1px solid #edf1ee;border-radius:17px;padding:20px}
-.main-image{width:100%;height:340px;object-fit:contain;background:#f1f6f2;border-radius:12px}
-.thumbnails{display:flex;gap:9px;margin-top:12px;overflow:auto}
-.thumb{width:65px;height:65px;object-fit:cover;border:2px solid #e5eee8;border-radius:9px;cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+header{
+background:white;
+padding:15px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 2px 12px #00000008;
+}
+
+.logo{
+font-size:19px;
+font-weight:900;
+color:var(--green);
+}
+
+.logo small{
+display:block;
+font-size:11px;
+color:var(--muted);
+margin-top:4px;
+}
+
+.back{
+color:var(--green);
+font-weight:bold;
+font-size:13px;
+}
+
+.container{
+width:92%;
+max-width:1100px;
+margin:25px auto;
+}
+
+.layout{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:22px;
+margin-top:20px;
+}
+
+.card{
+background:white;
+border:1px solid var(--border);
+border-radius:17px;
+padding:20px;
+}
+
+.main-image{
+width:100%;
+height:340px;
+object-fit:contain;
+background:#f1f6f2;
+border-radius:12px;
+}
+
+.thumbnails{
+display:flex;
+gap:9px;
+margin-top:12px;
+overflow:auto;
+}
+
+.thumb{
+width:65px;
+height:65px;
+object-fit:cover;
+border:2px solid #e5eee8;
+border-radius:9px;
+cursor:pointer;
+flex-shrink:0;
+}
+
 .thumb.active{border-color:var(--green)}
-.title{font-size:24px;line-height:1.7;margin-bottom:12px}
-.location{font-size:13px;color:var(--muted)}
-.price{font-size:29px;color:var(--green);font-weight:900;margin:20px 0}
-.old-price{font-size:14px;color:#999;text-decoration:line-through;margin-right:8px}
-.description{font-size:14px;line-height:2;color:#52645b;margin:15px 0}
-.divider{height:1px;background:#edf1ee;margin:18px 0}
-.seller{display:flex;align-items:center;gap:12px}
-.avatar{width:48px;height:48px;background:var(--light);border-radius:50%;display:grid;place-items:center;font-size:23px}
-.seller p{font-size:12px;color:var(--muted);margin-top:5px}
-.quantity{display:flex;align-items:center;gap:15px;margin:15px 0}
-.quantity button{width:36px;height:36px;border-radius:8px;background:var(--light);color:var(--green);font-size:20px}
+
+.title{
+font-size:24px;
+line-height:1.7;
+margin-bottom:12px;
+}
+
+.location{
+font-size:13px;
+color:var(--muted);
+}
+
+.price{
+font-size:29px;
+color:var(--green);
+font-weight:900;
+margin:20px 0;
+}
+
+.old-price{
+font-size:14px;
+color:#999;
+text-decoration:line-through;
+margin-right:8px;
+}
+
+.description{
+font-size:14px;
+line-height:2;
+color:#52645b;
+margin:15px 0;
+}
+
+.divider{
+height:1px;
+background:var(--border);
+margin:18px 0;
+}
+
+.seller{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.avatar{
+width:48px;
+height:48px;
+background:var(--light);
+border-radius:50%;
+display:grid;
+place-items:center;
+font-size:23px;
+flex-shrink:0;
+}
+
+.seller p{
+font-size:12px;
+color:var(--muted);
+margin-top:5px;
+}
+
+.quantity{
+display:flex;
+align-items:center;
+gap:15px;
+margin:15px 0;
+}
+
+.quantity button{
+width:36px;
+height:36px;
+border-radius:8px;
+background:var(--light);
+color:var(--green);
+font-size:20px;
+}
+
 .quantity span{font-weight:bold}
-.action{width:100%;padding:14px;border-radius:10px;font-weight:bold;margin-top:9px}
+
+.action{
+width:100%;
+padding:14px;
+border-radius:10px;
+font-weight:bold;
+margin-top:9px;
+}
+
 .buy{background:var(--green);color:white}
 .contact{background:var(--light);color:var(--green)}
 .favorite{background:white;border:1px solid #dce9e0;color:var(--text)}
-.note{font-size:12px;line-height:1.8;color:var(--muted);margin-top:12px}
-.details{margin-top:22px;line-height:2}
-.details p{font-size:14px;color:#52645b;margin-top:10px}
-.empty{background:white;border-radius:15px;padding:30px;text-align:center;line-height:2;color:var(--muted)}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:15px}
-.modal-content{background:white;width:100%;max-width:440px;max-height:90vh;overflow:auto;border-radius:16px;padding:20px}
-.modal-content h2{margin-bottom:15px}
-.field{margin:12px 0}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-.field input,.field textarea{width:100%;padding:12px;border:1px solid #dce6df;border-radius:9px;outline-color:var(--green)}
-.field textarea{min-height:70px}
-.modal-actions{display:flex;gap:9px;margin-top:15px}
-.modal-actions button{flex:1;padding:12px;border-radius:9px;font-weight:bold}
-.cancel{background:#edf1ee}
-.confirm{background:var(--green);color:white}
-footer{margin-top:40px;background:#123d30;color:white;text-align:center;padding:25px;line-height:2}
-footer p{font-size:12px;color:#c9ded4}
+
+.action:disabled{
+opacity:.5;
+cursor:not-allowed;
+}
+
+.note{
+font-size:12px;
+line-height:1.8;
+color:var(--muted);
+margin-top:12px;
+}
+
+.details{
+margin-top:22px;
+line-height:2;
+}
+
+.details p{
+font-size:14px;
+color:#52645b;
+margin-top:10px;
+}
+
+.empty{
+background:white;
+border-radius:15px;
+padding:30px;
+text-align:center;
+line-height:2;
+color:var(--muted);
+}
+
+.status{
+display:inline-block;
+padding:7px 12px;
+border-radius:20px;
+font-size:11px;
+margin-top:10px;
+}
+
+.demo{
+background:#fff3d9;
+color:#805d1e;
+}
+
+.unavailable{
+background:#fce8e8;
+color:#a33333;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:#0008;
+z-index:20;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+
+.modal-content{
+background:white;
+width:100%;
+max-width:440px;
+border-radius:16px;
+padding:22px;
+text-align:center;
+}
+
+.modal-content h2{
+color:var(--dark);
+margin-bottom:12px;
+}
+
+.modal-content p{
+font-size:13px;
+line-height:2;
+color:var(--muted);
+}
+
+.modal-content button{
+width:100%;
+padding:13px;
+border-radius:9px;
+background:var(--green);
+color:white;
+font-weight:bold;
+margin-top:18px;
+}
+
+footer{
+margin-top:40px;
+background:#092f27;
+color:white;
+text-align:center;
+padding:25px;
+line-height:2;
+}
+
+footer p{
+font-size:12px;
+color:#c9ded4;
+}
+
 @media(max-width:700px){
 .layout{grid-template-columns:1fr}
 .main-image{height:270px}
@@ -68,225 +315,370 @@ footer p{font-size:12px;color:#c9ded4}
 <body>
 
 <header>
-  <div class="logo">MATARIA MARKET<small>سوق ماتاريا الإلكتروني</small></div>
-  <a href="index.htm" class="back">← العودة للسوق</a>
+<div class="logo">
+MATARIA MARKET
+<small>سوق ماتاريا الإلكتروني</small>
+</div>
+
+<a href="index.html" class="back">← العودة للسوق</a>
 </header>
 
 <main class="container">
-  <a href="index.htm" class="back">← الرئيسية</a>
 
-  <div id="productArea">
-    <div class="empty">جاري تحميل بيانات المنتج...</div>
-  </div>
+<a href="index.html" class="back">← الرئيسية</a>
+
+<div id="productArea">
+<div class="empty">جاري تحميل بيانات المنتج...</div>
+</div>
+
 </main>
 
 <footer>
-  <h3>MATARIA MARKET</h3>
-  <p>سوق ماتاريا الإلكتروني - محافظة الدقهلية</p>
-  <p>خدمة العملاء: matariamarket284@gmail.com</p>
+<h3>MATARIA MARKET</h3>
+<p>سوق ماتاريا الإلكتروني - محافظة الدقهلية</p>
+<p>خدمة العملاء: matariamarket284@gmail.com</p>
 </footer>
 
-<div class="modal" id="orderModal">
-  <div class="modal-content">
-    <h2>إرسال طلب شراء</h2>
-    <p class="note">بياناتك ستُستخدم لمتابعة طلبك مع البائع بعد ربط نظام الطلبات.</p>
-
-    <div class="field">
-      <label>الاسم بالكامل</label>
-      <input id="buyerName" placeholder="اكتب اسمك">
-    </div>
-
-    <div class="field">
-      <label>رقم الهاتف</label>
-      <input id="buyerPhone" type="tel" placeholder="رقم للتواصل">
-    </div>
-
-    <div class="field">
-      <label>المنطقة أو المركز</label>
-      <input id="buyerArea" placeholder="مثال: المطرية">
-    </div>
-
-    <div class="field">
-      <label>عنوان الاستلام</label>
-      <textarea id="buyerAddress" placeholder="عنوان الاستلام"></textarea>
-    </div>
-
-    <label class="note">
-      <input type="checkbox" id="consent">
-      أوافق على مشاركة بيانات التواصل والاستلام مع البائع لغرض متابعة الطلب.
-    </label>
-
-    <div class="modal-actions">
-      <button class="cancel" onclick="closeOrder()">إلغاء</button>
-      <button class="confirm" onclick="submitOrder()">إرسال الطلب</button>
-    </div>
-  </div>
+<div class="modal" id="noticeModal">
+<div class="modal-content">
+<h2 id="noticeTitle">تنبيه</h2>
+<p id="noticeMessage"></p>
+<button onclick="closeNotice()">حسنًا</button>
+</div>
 </div>
 
 <script src="products.js"></script>
 
 <script>
-let currentProduct = null;
-let quantity = 1;
 
-function element(tag, className, text) {
-  const item = document.createElement(tag);
-  if (className) item.className = className;
-  if (text !== undefined) item.textContent = text;
-  return item;
+let currentProduct=null;
+let quantity=1;
+
+function element(tag,className,text){
+
+const item=document.createElement(tag);
+
+if(className)item.className=className;
+
+if(text!==undefined)item.textContent=text;
+
+return item;
+
 }
 
-function loadProduct() {
-  const params = new URLSearchParams(window.location.search);
-  const productId = params.get("id");
 
-  if (typeof ED_PRODUCTS === "undefined") {
-    document.getElementById("productArea").textContent =
-      "تعذر تحميل بيانات المنتجات. تأكد من وجود ملف products.js.";
-    return;
-  }
+/* إظهار التنبيهات */
 
-  currentProduct = ED_PRODUCTS.find(p => p.id === productId);
+function showNotice(title,message){
 
-  if (!currentProduct) {
-    document.getElementById("productArea").innerHTML =
-      '<div class="empty">المنتج غير موجود أو لم يتم اختياره بشكل صحيح.<br><a href="index.htm">العودة للسوق</a></div>';
-    return;
-  }
+document.getElementById("noticeTitle").textContent=title;
 
-  renderProduct();
+document.getElementById("noticeMessage").textContent=message;
+
+document.getElementById("noticeModal").style.display="flex";
+
 }
 
-function renderProduct() {
-  const p = currentProduct;
-  const area = document.getElementById("productArea");
-  area.innerHTML = "";
+function closeNotice(){
 
-  const layout = element("div", "layout");
-  const gallery = element("section", "card");
-  const info = element("section", "card");
+document.getElementById("noticeModal").style.display="none";
 
-  const images = Array.isArray(p.images) && p.images.length
-    ? p.images
-    : ["https://placehold.co/600x500/eaf7f0/087c55?text=Product+Image"];
-
-  const mainImage = element("img", "main-image");
-  mainImage.src = images[0];
-  mainImage.alt = p.name;
-  gallery.appendChild(mainImage);
-
-  const thumbs = element("div", "thumbnails");
-
-  images.forEach((src, index) => {
-    const thumb = element("img", "thumb" + (index === 0 ? " active" : ""));
-    thumb.src = src;
-    thumb.alt = "صورة المنتج " + (index + 1);
-    thumb.onclick = () => {
-      mainImage.src = src;
-      thumbs.querySelectorAll("img").forEach(img => img.classList.remove("active"));
-      thumb.classList.add("active");
-    };
-    thumbs.appendChild(thumb);
-  });
-
-  gallery.appendChild(thumbs);
-
-  info.appendChild(element("h1", "title", p.name));
-  info.appendChild(element("p", "location", "📍 " + (p.sellerArea || "الدقهلية")));
-
-  const price = element("div", "price", p.price + " جنيه");
-  if (p.oldPrice && p.oldPrice > p.price) {
-    price.appendChild(element("span", "old-price", p.oldPrice + " جنيه"));
-  }
-  info.appendChild(price);
-
-  info.appendChild(element("p", "description", p.description || "لا يوجد وصف متاح حاليًا."));
-  info.appendChild(element("div", "divider"));
-
-  const seller = element("div", "seller");
-  seller.appendChild(element("div", "avatar", "🏪"));
-
-  const sellerInfo = document.createElement("div");
-  sellerInfo.appendChild(element("h3", "", p.storeName || "متجر البائع"));
-  sellerInfo.appendChild(element("p", "", "متجر مشارك في سوق ماتاريا"));
-  seller.appendChild(sellerInfo);
-  info.appendChild(seller);
-
-  info.appendChild(element("div", "divider"));
-  info.appendChild(element("h3", "", "الكمية المطلوبة"));
-
-  const quantityArea = element("div", "quantity");
-  const minus = element("button", "", "−");
-  const quantityText = element("span", "", "1");
-  const plus = element("button", "", "+");
-
-  minus.onclick = () => {
-    quantity = Math.max(1, quantity - 1);
-    quantityText.textContent = quantity;
-  };
-
-  plus.onclick = () => {
-    quantity = Math.min(p.stock || 99, quantity + 1);
-    quantityText.textContent = quantity;
-  };
-
-  quantityArea.append(minus, quantityText, plus);
-  info.appendChild(quantityArea);
-
-  const buy = element("button", "action buy", "🛒 شراء المنتج");
-  buy.onclick = () => document.getElementById("orderModal").style.display = "flex";
-
-  const contact = element("button", "action contact", "التواصل مع البائع");
-  contact.onclick = () => alert("سيتم تفعيل التواصل بعد إنشاء حسابات البائعين.");
-
-  const favorite = element("button", "action favorite", "♡ أضف للمفضلة");
-  favorite.onclick = () => alert("سيتم تفعيل المفضلة بعد إنشاء حسابات المستخدمين.");
-
-  info.append(buy, contact, favorite);
-  info.appendChild(element("p", "note",
-    "إرسال الطلب لا يعني إتمام البيع أو الدفع. البائع سيؤكد توافر المنتج ويتفق معك على الاستلام."
-  ));
-
-  layout.append(gallery, info);
-  area.appendChild(layout);
-
-  const details = element("section", "card details");
-  details.appendChild(element("h2", "", "تفاصيل المنتج"));
-  details.appendChild(element("p", "", p.description || "لا توجد تفاصيل إضافية."));
-  area.appendChild(details);
-
-  document.title = p.name + " | MATARIA MARKET";
 }
 
-function closeOrder() {
-  document.getElementById("orderModal").style.display = "none";
+
+/* تحميل المنتج */
+
+function loadProduct(){
+
+const params=new URLSearchParams(window.location.search);
+
+const productId=params.get("id");
+
+if(typeof ED_PRODUCTS==="undefined"){
+
+document.getElementById("productArea").textContent=
+"تعذر تحميل بيانات المنتجات. تأكد من وجود ملف products.js.";
+
+return;
+
 }
 
-function submitOrder() {
-  const name = document.getElementById("buyerName").value.trim();
-  const phone = document.getElementById("buyerPhone").value.trim();
-  const area = document.getElementById("buyerArea").value.trim();
-  const address = document.getElementById("buyerAddress").value.trim();
+currentProduct=ED_getProduct(productId);
 
-  if (!name || !phone || !area || !address) {
-    alert("من فضلك أكمل جميع البيانات.");
-    return;
-  }
+if(!currentProduct){
 
-  if (!/^[0-9+\s-]{8,20}$/.test(phone)) {
-    alert("من فضلك اكتب رقم هاتف صحيح.");
-    return;
-  }
+document.getElementById("productArea").innerHTML=
+'<div class="empty">المنتج غير موجود.<br><a href="index.html">العودة للسوق</a></div>';
 
-  if (!document.getElementById("consent").checked) {
-    alert("يجب الموافقة على مشاركة البيانات مع البائع.");
-    return;
-  }
+return;
 
-  alert("البيانات صحيحة، لكن استقبال الطلبات الحقيقي لم يتم ربطه بعد. لم يتم إرسال بياناتك أو حفظ الطلب.");
 }
+
+renderProduct();
+
+}
+
+
+/* عرض تفاصيل المنتج */
+
+function renderProduct(){
+
+const p=currentProduct;
+
+const area=document.getElementById("productArea");
+
+area.innerHTML="";
+
+quantity=1;
+
+const layout=element("div","layout");
+
+const gallery=element("section","card");
+
+const info=element("section","card");
+
+const images=Array.isArray(p.images)&&p.images.length
+?p.images
+:["https://placehold.co/600x500/eaf3ed/075342?text=Mataria+Market"];
+
+
+/* معرض الصور */
+
+const mainImage=element("img","main-image");
+
+mainImage.src=images[0];
+
+mainImage.alt=p.name||"صورة المنتج";
+
+gallery.appendChild(mainImage);
+
+const thumbs=element("div","thumbnails");
+
+images.forEach((src,index)=>{
+
+const thumb=element("img","thumb"+(index===0?" active":""));
+
+thumb.src=src;
+
+thumb.alt="صورة المنتج "+(index+1);
+
+thumb.onclick=()=>{
+
+mainImage.src=src;
+
+thumbs.querySelectorAll("img").forEach(img=>
+img.classList.remove("active")
+);
+
+thumb.classList.add("active");
+
+};
+
+thumbs.appendChild(thumb);
+
+});
+
+gallery.appendChild(thumbs);
+
+
+/* معلومات المنتج */
+
+info.appendChild(element("h1","title",p.name||"منتج"));
+
+info.appendChild(element("p","location",
+"📍 "+(p.sellerArea||"الدقهلية")
+));
+
+const price=element("div","price",p.price+" جنيه");
+
+if(p.oldPrice&&p.oldPrice>p.price){
+
+price.appendChild(
+element("span","old-price",p.oldPrice+" جنيه")
+);
+
+}
+
+info.appendChild(price);
+
+
+/* حالة المنتج */
+
+const isDemo=p.status==="demo";
+
+const isAvailable=Number(p.stock)>0&&p.status==="active";
+
+info.appendChild(element(
+"span",
+"status "+(isDemo?"demo":isAvailable?"demo":"unavailable"),
+isDemo?"منتج تجريبي - غير متاح للشراء":isAvailable?"متوفر بالمخزون":"غير متوفر حاليًا"
+));
+
+info.appendChild(element(
+"p",
+"description",
+p.description||"لا يوجد وصف متاح حاليًا."
+));
+
+info.appendChild(element("div","divider"));
+
+
+/* معلومات البائع */
+
+const seller=element("div","seller");
+
+seller.appendChild(element("div","avatar","🏪"));
+
+const sellerInfo=document.createElement("div");
+
+sellerInfo.appendChild(element("h3","",p.storeName||"متجر البائع"));
+
+const store=ED_getStore(p.sellerId);
+
+sellerInfo.appendChild(element(
+"p",
+"",
+store?store.description:"متجر مشارك في سوق ماتاريا"
+));
+
+seller.appendChild(sellerInfo);
+
+info.appendChild(seller);
+
+info.appendChild(element("div","divider"));
+
+info.appendChild(element("h3","","الكمية المطلوبة"));
+
+
+/* اختيار الكمية */
+
+const quantityArea=element("div","quantity");
+
+const minus=element("button","","−");
+
+const quantityText=element("span","","1");
+
+const plus=element("button","","+");
+
+minus.onclick=()=>{
+
+quantity=Math.max(1,quantity-1);
+
+quantityText.textContent=quantity;
+
+};
+
+plus.onclick=()=>{
+
+quantity=Math.min(Number(p.stock)||1,quantity+1);
+
+quantityText.textContent=quantity;
+
+};
+
+quantityArea.append(minus,quantityText,plus);
+
+info.appendChild(quantityArea);
+
+
+/* زر الشراء */
+
+const buy=element(
+"button",
+"action buy",
+"🛒 طلب شراء"
+);
+
+buy.disabled=!isAvailable;
+
+buy.onclick=()=>{
+
+showNotice(
+"الشراء غير متاح حاليًا",
+"هذا إصدار تجريبي من سوق ماتاريا. لم يتم ربط نظام الطلبات أو الدفع الحقيقي بعد، ولم يتم إرسال أي بيانات."
+);
+
+};
+
+
+/* التواصل */
+
+const contact=element(
+"button",
+"action contact",
+"التواصل مع البائع"
+);
+
+contact.onclick=()=>{
+
+showNotice(
+"التواصل مع البائع",
+"سيتم تفعيل التواصل المباشر بعد إنشاء حسابات البائعين وربط المتاجر."
+);
+
+};
+
+
+/* المفضلة */
+
+const favorite=element(
+"button",
+"action favorite",
+"♡ أضف للمفضلة"
+);
+
+favorite.onclick=()=>{
+
+showNotice(
+"المفضلة",
+"سيتم تفعيل المفضلة بعد إنشاء نظام حسابات المستخدمين."
+);
+
+};
+
+
+info.append(buy,contact,favorite);
+
+info.appendChild(element(
+"p",
+"note",
+"سوق ماتاريا وسيط لعرض منتجات البائعين. تفاصيل البيع والاستلام ستُحدد بعد تفعيل نظام الطلبات."
+));
+
+layout.append(gallery,info);
+
+area.appendChild(layout);
+
+
+/* تفاصيل إضافية */
+
+const details=element("section","card details");
+
+details.appendChild(element("h2","","تفاصيل المنتج"));
+
+details.appendChild(element(
+"p",
+"",
+p.description||"لا توجد تفاصيل إضافية."
+));
+
+details.appendChild(element(
+"p",
+"",
+"رقم المنتج: "+p.id
+));
+
+area.appendChild(details);
+
+document.title=(p.name||"تفاصيل المنتج")+" | MATARIA MARKET";
+
+}
+
+
+/* بدء التشغيل */
 
 loadProduct();
+
 </script>
 
 </body>
