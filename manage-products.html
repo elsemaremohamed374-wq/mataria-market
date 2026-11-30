@@ -749,43 +749,75 @@ async function saveProduct(event) {
     }
 
     const productData = {
-      name,
-      price,
-      old_price: oldPrice,
-      category,
-      description,
-      images: imageUrls
-    };
-
-    if (editingProduct) {
-      const {error} = await db
-        .from("products")
-        .update(productData)
-        .eq("id", editingProduct.id)
-        .eq("owner_id", currentUser.id)
-        .eq("store_id", currentStore.id);
-
-      if (error) throw error;
-
-      showMessage("تم تعديل المنتج بنجاح.");
-    } else {
-      const {error} = await db
-        .from("products")
-        .insert({
-          ...productData,
-          store_id: currentStore.id,
-          owner_id: currentUser.id,
-          status: "published"
-        });
-
-      if (error) throw error;
-
-      showMessage("تمت إضافة المنتج بنجاح.");
-    }
-
-    closeForm();
-    await loadProducts();
-
+      
   } catch (error) {
     console.error(error);
-    showMessage("لم يتم حفظ ا
+    showMessage("لم يتم حفظ المنتج: " + error.message, "error");
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = editingProduct
+      ? "حفظ التعديلات"
+      : originalText;
+  }
+}
+
+function toggleProductStatus(product) {
+  const newStatus =
+    product.status === "published" ? "hidden" : "published";
+
+  db.from("products")
+    .update({status: newStatus})
+    .eq("id", product.id)
+    .eq("owner_id", currentUser.id)
+    .eq("store_id", currentStore.id)
+    .then(async ({error}) => {
+      if (error) {
+        showMessage(error.message, "error");
+        return;
+      }
+      await loadProducts();
+    });
+}
+
+async function deleteProduct(product) {
+  if (!confirm("هل تريد حذف هذا المنتج؟")) return;
+
+  const {error} = await db.from("products")
+    .delete()
+    .eq("id", product.id)
+    .eq("owner_id", currentUser.id)
+    .eq("store_id", currentStore.id);
+
+  if (error) {
+    showMessage(error.message, "error");
+    return;
+  }
+
+  await loadProducts();
+}
+
+$("openFormBtn").addEventListener("click", () => openForm());
+$("cancelBtn").addEventListener("click", closeForm);
+$("productForm").addEventListener("submit", saveProduct);
+$("searchInput").addEventListener("input", renderProducts);
+$("filterStatus").addEventListener("change", renderProducts);
+
+$("productsContainer").addEventListener("click", event => {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+
+  const product = products.find(
+    p => String(p.id) === button.dataset.id
+  );
+  if (!product) return;
+
+  if (button.dataset.action === "edit") openForm(product);
+  if (button.dataset.action === "toggle") toggleProductStatus(product);
+  if (button.dataset.action === "delete") deleteProduct(product);
+});
+
+loadCategories();
+initializePage();
+</script>
+</body>
+</html>
