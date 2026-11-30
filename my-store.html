@@ -253,8 +253,6 @@ main {
   overflow-wrap:anywhere;
 }
 
-/* قسم الإعلانات */
-
 .ads-section {
   background:#fff;
   border:1px solid var(--border);
@@ -609,7 +607,6 @@ footer {
 
     </section>
 
-    <!-- قسم الإعلانات -->
     <section class="ads-section">
 
       <h3>📢 روّج لمتجرك</h3>
@@ -829,7 +826,7 @@ async function loadMyAds() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    console.error(error);
+    console.error("Ads loading error:", error);
     myAds.textContent = "تعذر تحميل طلبات الإعلانات.";
     return;
   }
@@ -879,11 +876,19 @@ async function loadMyAds() {
 }
 
 async function loadMerchantDashboard() {
+  message.hidden = false;
+  dashboard.hidden = true;
+  showMessage("جارٍ تحميل بيانات متجرك...");
+
   try {
     const { data: authData, error: authError } =
       await db.auth.getUser();
 
-    if (authError || !authData.user) {
+    if (authError) {
+      throw authError;
+    }
+
+    if (!authData.user) {
       window.location.replace("auth.html");
       return;
     }
@@ -897,16 +902,16 @@ async function loadMerchantDashboard() {
       .maybeSingle();
 
     if (storeError) {
-      console.error(storeError);
-      showMessage("حصلت مشكلة أثناء تحميل بيانات المتجر. حاول تحديث الصفحة.");
-      return;
+      throw storeError;
     }
 
     if (!store) {
-      showMessage("لم يتم العثور على متجر مرتبط بحسابك. يمكنك إنشاء متجرك أولاً.");
+      showMessage("لم يتم العثور على متجر مرتبط بحسابك. سيتم تحويلك لإنشاء متجرك.");
+
       setTimeout(() => {
         window.location.href = "seller.html";
       }, 2500);
+
       return;
     }
 
@@ -927,14 +932,19 @@ async function loadMerchantDashboard() {
     document.getElementById("storeAddress").textContent =
       store.address || "غير محدد";
 
-    message.hidden = true;
     dashboard.hidden = false;
+    message.hidden = true;
 
     await loadMyAds();
 
   } catch (error) {
-    console.error(error);
-    showMessage("تعذر الاتصال حالياً. تأكد من الإنترنت وحاول مرة أخرى.");
+    console.error("Merchant dashboard error:", error);
+
+    showMessage(
+      "تعذر تحميل بيانات المتجر: " +
+      (error.message || "حدث خطأ غير معروف") +
+      ". حاول تحديث الصفحة."
+    );
   }
 }
 
@@ -995,7 +1005,7 @@ adForm.addEventListener("submit", async function(event) {
     await loadMyAds();
 
   } catch (error) {
-    console.error(error);
+    console.error("Ad submission error:", error);
 
     if (
       error.code === "23505" ||
@@ -1012,13 +1022,9 @@ adForm.addEventListener("submit", async function(event) {
   }
 });
 
+// تسجيل الخروج
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   const button = document.getElementById("logoutBtn");
+
   button.disabled = true;
-  button.textContent = "جارٍ تسجيل الخروج...";
-
-  const { error } = await db.auth.signOut();
-
-  if (error) {
-    console.error(error);
-    button.disab
+  but
