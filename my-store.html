@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#123d32">
-
 <title>لوحة تحكم التاجر | سوق ماتاريا</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -38,8 +37,11 @@ a {
   color:inherit;
 }
 
-button {
+button, select, input {
   font-family:inherit;
+}
+
+button {
   cursor:pointer;
 }
 
@@ -251,6 +253,202 @@ main {
   overflow-wrap:anywhere;
 }
 
+/* قسم الإعلانات */
+
+.ads-section {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin-top:25px;
+}
+
+.ads-section h3 {
+  color:var(--green);
+  font-size:19px;
+  margin-bottom:10px;
+}
+
+.ads-intro {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  margin-bottom:18px;
+}
+
+.ad-plans {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.plan {
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:17px;
+  background:#fff;
+}
+
+.plan.free {
+  background:#f0f7f1;
+  border-color:#c8dfce;
+}
+
+.plan h4 {
+  color:var(--green);
+  margin-bottom:10px;
+  font-size:15px;
+}
+
+.plan .price {
+  font-size:25px;
+  font-weight:bold;
+  color:var(--green);
+  margin-bottom:8px;
+}
+
+.plan p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.ad-form {
+  margin-top:22px;
+  border-top:1px solid var(--border);
+  padding-top:20px;
+}
+
+.ad-form label {
+  display:block;
+  color:var(--green);
+  font-weight:bold;
+  font-size:13px;
+  margin:14px 0 7px;
+}
+
+.ad-form select,
+.ad-form input {
+  width:100%;
+  padding:13px;
+  border:1px solid #dce4dd;
+  border-radius:9px;
+  background:#fff;
+  font-size:14px;
+  outline:none;
+}
+
+.ad-form select:focus,
+.ad-form input:focus {
+  border-color:var(--green2);
+}
+
+.payment-note {
+  background:#f5f7f4;
+  border-radius:10px;
+  padding:13px;
+  color:#59675e;
+  font-size:12px;
+  line-height:1.9;
+  margin-top:12px;
+}
+
+.primary-btn {
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  border:0;
+  border-radius:10px;
+  background:var(--green);
+  color:#fff;
+  font-size:15px;
+  font-weight:bold;
+}
+
+.primary-btn:disabled {
+  opacity:.6;
+  cursor:wait;
+}
+
+#adsMessage {
+  margin-top:14px;
+  text-align:center;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.ad-list {
+  margin-top:25px;
+  border-top:1px solid var(--border);
+  padding-top:20px;
+}
+
+.ad-list h4 {
+  color:var(--green);
+  margin-bottom:13px;
+}
+
+.ad-item {
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  margin-bottom:10px;
+  background:#fff;
+}
+
+.ad-item-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:9px;
+}
+
+.ad-item strong {
+  color:var(--green);
+  font-size:13px;
+}
+
+.ad-item p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+.status {
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:20px;
+  background:#f1f2ef;
+  color:#5e675f;
+  font-size:11px;
+  font-weight:bold;
+}
+
+.status.active {
+  background:#e4f4e8;
+  color:#176b37;
+}
+
+.status.rejected {
+  background:#fcebea;
+  color:#a33131;
+}
+
+.status.pending,
+.status.pending_payment {
+  background:#fff4df;
+  color:#926117;
+}
+
+.no-ads {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
 .actions {
   display:flex;
   justify-content:space-between;
@@ -296,6 +494,10 @@ footer {
   padding:20px 0;
 }
 
+[hidden] {
+  display:none !important;
+}
+
 @media(max-width:650px) {
   .nav {
     min-height:62px;
@@ -339,6 +541,14 @@ footer {
 
   .summary-grid {
     grid-template-columns:1fr 1fr;
+  }
+
+  .ad-plans {
+    grid-template-columns:1fr;
+  }
+
+  .ads-section {
+    padding:17px;
   }
 }
 </style>
@@ -399,6 +609,84 @@ footer {
 
     </section>
 
+    <!-- قسم الإعلانات -->
+    <section class="ads-section">
+
+      <h3>📢 روّج لمتجرك</h3>
+
+      <p class="ads-intro">
+        خلي متجرك يوصل لعملاء أكتر في سوق ماتاريا.
+        عندك عرض تجريبي مجاني لأول مرة، وبعده تقدر تطلب إعلان أسبوعي.
+      </p>
+
+      <div class="ad-plans">
+
+        <div class="plan free">
+          <h4>🎁 الإعلان التجريبي</h4>
+          <div class="price">مجانًا</div>
+          <p>لمدة 3 أيام، مرة واحدة فقط لكل تاجر.</p>
+        </div>
+
+        <div class="plan">
+          <h4>⭐ الإعلان الأسبوعي</h4>
+          <div class="price">100 جنيه</div>
+          <p>لمدة 7 أيام، بعد مراجعة الدفع وموافقة الإدارة.</p>
+        </div>
+
+      </div>
+
+      <form id="adForm" class="ad-form">
+
+        <label for="adPlan">اختار نوع الإعلان</label>
+        <select id="adPlan" required>
+          <option value="free_trial">إعلان مجاني لمدة 3 أيام</option>
+          <option value="weekly">إعلان أسبوعي - 100 جنيه</option>
+        </select>
+
+        <div id="paymentFields" hidden>
+
+          <label for="paymentMethod">طريقة الدفع</label>
+          <select id="paymentMethod">
+            <option value="vodafone_cash">فودافون كاش</option>
+            <option value="instapay">إنستاباي</option>
+            <option value="cash">دفع نقدي للإدارة</option>
+          </select>
+
+          <label for="paymentReference">
+            رقم التحويل أو ملاحظة الدفع
+          </label>
+          <input
+            id="paymentReference"
+            type="text"
+            maxlength="150"
+            placeholder="اكتب رقم العملية أو أي ملاحظة"
+          >
+
+          <div class="payment-note">
+            السعر 100 جنيه لمدة 7 أيام.
+            بعد إرسال الطلب، هتراجع الإدارة الدفع وتؤكد استلام المبلغ.
+            الإعلان مش هيظهر قبل الموافقة.
+          </div>
+
+        </div>
+
+        <button class="primary-btn" id="adSubmitBtn" type="submit">
+          إرسال طلب الإعلان
+        </button>
+
+        <p id="adsMessage" aria-live="polite"></p>
+
+      </form>
+
+      <div class="ad-list">
+        <h4>طلبات إعلاناتي</h4>
+        <div id="myAds">
+          <p class="no-ads">جارٍ تحميل طلبات الإعلانات...</p>
+        </div>
+      </div>
+
+    </section>
+
     <section class="store-summary">
       <h3>ملخص بيانات متجرك</h3>
 
@@ -452,9 +740,142 @@ const db = window.supabase.createClient(
 const message = document.getElementById("message");
 const dashboard = document.getElementById("dashboard");
 
+const adForm = document.getElementById("adForm");
+const adPlan = document.getElementById("adPlan");
+const paymentFields = document.getElementById("paymentFields");
+const paymentMethod = document.getElementById("paymentMethod");
+const paymentReference = document.getElementById("paymentReference");
+const adSubmitBtn = document.getElementById("adSubmitBtn");
+const adsMessage = document.getElementById("adsMessage");
+const myAds = document.getElementById("myAds");
+
+let currentUser = null;
+let currentStore = null;
+let hasUsedFreeTrial = false;
+
 function showMessage(text) {
   message.hidden = false;
   message.textContent = text;
+}
+
+function showAdsMessage(text, success = false) {
+  adsMessage.textContent = text;
+  adsMessage.style.color = success ? "#08734f" : "#b3261e";
+}
+
+function updateAdForm() {
+  const isWeekly = adPlan.value === "weekly";
+
+  paymentFields.hidden = !isWeekly;
+  paymentReference.required = false;
+
+  if (isWeekly) {
+    adSubmitBtn.textContent = "إرسال طلب الإعلان الأسبوعي - 100 جنيه";
+  } else {
+    adSubmitBtn.textContent = "طلب الإعلان المجاني لمدة 3 أيام";
+  }
+}
+
+adPlan.addEventListener("change", updateAdForm);
+
+function statusText(status) {
+  const labels = {
+    pending: "في انتظار مراجعة الإدارة",
+    pending_payment: "في انتظار تأكيد الدفع",
+    approved: "تمت الموافقة - في انتظار التفعيل",
+    active: "الإعلان نشط",
+    rejected: "تم رفض الطلب",
+    completed: "انتهت مدة الإعلان"
+  };
+
+  return labels[status] || status;
+}
+
+function planText(plan) {
+  return plan === "free_trial"
+    ? "إعلان مجاني - 3 أيام"
+    : "إعلان أسبوعي - 100 جنيه";
+}
+
+function methodText(method) {
+  const methods = {
+    vodafone_cash: "فودافون كاش",
+    instapay: "إنستاباي",
+    cash: "دفع نقدي"
+  };
+
+  return methods[method] || "غير محدد";
+}
+
+function formatDate(value) {
+  if (!value) return "لم يحدد بعد";
+
+  return new Date(value).toLocaleDateString("ar-EG", {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  });
+}
+
+async function loadMyAds() {
+  myAds.textContent = "جارٍ تحميل طلبات الإعلانات...";
+
+  const { data, error } = await db
+    .from("ad_campaigns")
+    .select(
+      "id,plan,amount,payment_method,payment_reference,status,created_at,starts_at,ends_at"
+    )
+    .eq("owner_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error(error);
+    myAds.textContent = "تعذر تحميل طلبات الإعلانات.";
+    return;
+  }
+
+  hasUsedFreeTrial = (data || []).some(
+    item => item.plan === "free_trial"
+  );
+
+  if (!data || data.length === 0) {
+    myAds.textContent = "لم ترسل أي طلب إعلان حتى الآن.";
+    updateAdForm();
+    return;
+  }
+
+  myAds.replaceChildren();
+
+  data.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "ad-item";
+
+    const top = document.createElement("div");
+    top.className = "ad-item-top";
+
+    const title = document.createElement("strong");
+    title.textContent = planText(item.plan);
+
+    const status = document.createElement("span");
+    status.className = "status " + item.status;
+    status.textContent = statusText(item.status);
+
+    top.append(title, status);
+
+    const details = document.createElement("p");
+
+    details.textContent =
+      "السعر: " + item.amount + " جنيه" +
+      " | طريقة الدفع: " + methodText(item.payment_method) +
+      " | تاريخ الطلب: " + formatDate(item.created_at) +
+      " | بداية الإعلان: " + formatDate(item.starts_at) +
+      " | نهاية الإعلان: " + formatDate(item.ends_at);
+
+    card.append(top, details);
+    myAds.appendChild(card);
+  });
+
+  updateAdForm();
 }
 
 async function loadMerchantDashboard() {
@@ -467,12 +888,12 @@ async function loadMerchantDashboard() {
       return;
     }
 
-    const user = authData.user;
+    currentUser = authData.user;
 
     const { data: store, error: storeError } = await db
       .from("stores")
       .select("id,owner_id,store_name,description,city,address")
-      .eq("owner_id", user.id)
+      .eq("owner_id", currentUser.id)
       .maybeSingle();
 
     if (storeError) {
@@ -488,6 +909,8 @@ async function loadMerchantDashboard() {
       }, 2500);
       return;
     }
+
+    currentStore = store;
 
     document.getElementById("welcomeTitle").textContent =
       "مرحباً بك في متجر " + (store.store_name || "");
@@ -507,11 +930,87 @@ async function loadMerchantDashboard() {
     message.hidden = true;
     dashboard.hidden = false;
 
+    await loadMyAds();
+
   } catch (error) {
     console.error(error);
     showMessage("تعذر الاتصال حالياً. تأكد من الإنترنت وحاول مرة أخرى.");
   }
 }
+
+// إرسال طلب إعلان
+adForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!currentUser || !currentStore) {
+    showAdsMessage("تعذر التحقق من حسابك أو متجرك.");
+    return;
+  }
+
+  const plan = adPlan.value;
+  const isFree = plan === "free_trial";
+
+  if (isFree && hasUsedFreeTrial) {
+    showAdsMessage("لقد استخدمت العرض المجاني من قبل. يمكنك طلب الإعلان الأسبوعي.");
+    return;
+  }
+
+  const method = isFree ? null : paymentMethod.value;
+  const reference = isFree
+    ? null
+    : paymentReference.value.trim() || null;
+
+  const campaign = {
+    owner_id: currentUser.id,
+    store_id: currentStore.id,
+    target_type: "store",
+    target_id: currentStore.id,
+    plan: plan,
+    amount: isFree ? 0 : 100,
+    payment_method: method,
+    payment_reference: reference,
+    status: isFree ? "pending" : "pending_payment"
+  };
+
+  adSubmitBtn.disabled = true;
+  showAdsMessage("جاري إرسال طلب الإعلان...", true);
+
+  try {
+    const { error } = await db
+      .from("ad_campaigns")
+      .insert(campaign);
+
+    if (error) throw error;
+
+    showAdsMessage(
+      isFree
+        ? "تم إرسال طلب الإعلان المجاني. انتظر مراجعة الإدارة."
+        : "تم إرسال طلب الإعلان الأسبوعي. انتظر مراجعة الإدارة وتأكيد الدفع.",
+      true
+    );
+
+    adForm.reset();
+    updateAdForm();
+
+    await loadMyAds();
+
+  } catch (error) {
+    console.error(error);
+
+    if (
+      error.code === "23505" ||
+      (error.message && error.message.toLowerCase().includes("duplicate"))
+    ) {
+      hasUsedFreeTrial = true;
+      showAdsMessage("العرض المجاني متاح مرة واحدة فقط لكل تاجر.");
+    } else {
+      showAdsMessage("لم يتم إرسال الطلب: " + error.message);
+    }
+
+  } finally {
+    adSubmitBtn.disabled = false;
+  }
+});
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   const button = document.getElementById("logoutBtn");
@@ -522,17 +1021,4 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 
   if (error) {
     console.error(error);
-    button.disabled = false;
-    button.textContent = "تسجيل الخروج";
-    alert("لم نتمكن من تسجيل الخروج. حاول مرة أخرى.");
-    return;
-  }
-
-  window.location.replace("auth.html");
-});
-
-loadMerchantDashboard();
-</script>
-
-</body>
-</html>
+    button.disab
