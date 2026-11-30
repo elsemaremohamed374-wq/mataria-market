@@ -140,33 +140,45 @@ function showMessage(text, success = false) {
 }
 
 async function checkLogin() {
-  const { data, error } = await supabaseClient.auth.getUser();
+  try {
+    const { data, error } = await supabaseClient.auth.getUser();
 
-  if (error || !data.user) {
-    showMessage("يجب تسجيل الدخول أولاً لفتح متجر.");
-    form.style.display = "none";
-    setTimeout(() => {
-      window.location.href = "auth.html";
-    }, 1800);
-    return;
-  }
+    if (error || !data.user) {
+      showMessage("يجب تسجيل الدخول أولاً لفتح متجر.");
+      form.style.display = "none";
 
-  const { data: existingStore, error: storeError } =
-    await supabaseClient
-      .from("stores")
-      .select("id, store_name")
-      .eq("owner_id", data.user.id)
-      .maybeSingle();
+      setTimeout(() => {
+        window.location.href = "auth.html";
+      }, 1800);
 
-  if (storeError) {
-    showMessage("تعذر التحقق من متجرك: " + storeError.message);
-    return;
-  }
+      return;
+    }
 
-  if (existingStore) {
-    showMessage("لديك متجر بالفعل: " + existingStore.store_name, true);
-    form.style.display = "none";
-    return;
+    const { data: existingStore, error: storeError } =
+      await supabaseClient
+        .from("stores")
+        .select("id, store_name")
+        .eq("owner_id", data.user.id)
+        .maybeSingle();
+
+    if (storeError) {
+      showMessage("تعذر التحقق من متجرك: " + storeError.message);
+      return;
+    }
+
+    if (existingStore) {
+      showMessage("جاري فتح لوحة تحكم متجرك...", true);
+      form.style.display = "none";
+
+      setTimeout(() => {
+        window.location.replace("my-store.html");
+      }, 500);
+
+      return;
+    }
+
+  } catch (error) {
+    showMessage("حدث خطأ أثناء التحقق من الحساب: " + error.message);
   }
 }
 
@@ -211,17 +223,18 @@ form.addEventListener("submit", async function(event) {
     if (error) throw error;
 
     showMessage(
-      "تم إنشاء متجرك بنجاح: " + data.store_name,
+      "تم إنشاء متجرك بنجاح. جاري فتح لوحة التحكم...",
       true
     );
 
-    form.reset();
-    document.getElementById("city").value = "المطرية";
     form.style.display = "none";
+
+    setTimeout(() => {
+      window.location.replace("my-store.html");
+    }, 1000);
 
   } catch (error) {
     showMessage("لم يتم إنشاء المتجر: " + error.message);
-  } finally {
     submitBtn.disabled = false;
   }
 });
@@ -230,5 +243,4 @@ checkLogin();
 </script>
 
 </body>
-  </html>
-  
+</html>
