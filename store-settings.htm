@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#063b30">
+<title>بيانات المتجر | سوق ماتاريا</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f4f7f5;
+  color: #18352d;
+}
+
+header {
+  background: #063b30;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 14px;
+  box-shadow: 0 3px 15px #0000000d;
+}
+
+h2 {
+  margin-top: 0;
+  color: #063b30;
+}
+
+.description {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #08765c;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #08765c;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  margin-top: 18px;
+  color: #08765c;
+  text-decoration: none;
+}
+
+#message {
+  display: none;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.success {
+  display: block !important;
+  background: #e4f6eb;
+  color: #176b3b;
+}
+
+.error {
+  display: block !important;
+  background: #ffe9e9;
+  color: #a32626;
+}
+</style>
+</head>
+
+<body>
+
+<header>سوق ماتاريا</header>
+
+<div class="container">
+  <div class="card">
+
+    <h2>بيانات المتجر</h2>
+
+    <p class="description">
+      من هنا تقدر تعدّل بيانات متجرك الأساسية اللي بتظهر للعملاء في سوق ماتاريا.
+    </p>
+
+    <div id="message"></div>
+
+    <form id="storeForm">
+
+      <div class="field">
+        <label for="store_name">اسم المتجر</label>
+        <input id="store_name" type="text" required maxlength="100"
+        placeholder="اكتب اسم المتجر">
+      </div>
+
+      <div class="field">
+        <label for="description">وصف المتجر</label>
+        <textarea id="description" maxlength="1000"
+        placeholder="اكتب وصفًا مختصرًا لمتجرك"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="city">المدينة</label>
+        <input id="city" type="text" required maxlength="100"
+        placeholder="مثال: المطرية">
+      </div>
+
+      <div class="field">
+        <label for="address">العنوان التفصيلي</label>
+        <input id="address" type="text" maxlength="250"
+        placeholder="اكتب عنوان المتجر">
+      </div>
+
+      <button type="submit" id="saveButton">
+        حفظ التعديلات
+      </button>
+
+    </form>
+
+    <a class="back" href="my-store.html">العودة إلى لوحة التحكم</a>
+
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://stzfcqwmgtrstmrqpqhe.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+let currentStore = null;
+
+const form = document.getElementById("storeForm");
+const saveButton = document.getElementById("saveButton");
+const message = document.getElementById("message");
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = type;
+}
+
+async function loadStore() {
+  try {
+    const { data: authData, error: authError } =
+      await db.auth.getUser();
+
+    if (authError || !authData.user) {
+      location.href = "auth.html";
+      return;
+    }
+
+    currentUser = authData.user;
+
+    const { data, error } = await db
+      .from("stores")
+      .select("id, owner_id, store_name, description, city, address")
+      .eq("owner_id", currentUser.id)
+      .maybeSingle();
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data) {
+      showMessage("لم يتم العثور على بيانات متجرك.", "error");
+      return;
+    }
+
+    currentStore = data;
+
+    document.getElementById("store_name").value =
+      data.store_name || "";
+
+    document.getElementById("description").value =
+      data.description || "";
+
+    document.getElementById("city").value =
+      data.city || "";
+
+    document.getElementById("address").value =
+      data.address || "";
+
+  } catch (error) {
+    console.error(error);
+    showMessage("حصل خطأ أثناء تحميل بيانات المتجر: " +
+      error.message, "error");
+  }
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  if (!currentUser || !currentStore) {
+    showMessage("بيانات المتجر غير جاهزة للحفظ.", "error");
+    return;
+  }
+
+  saveButton.disabled = true;
+  saveButton.textContent = "جاري الحفظ...";
+
+  try {
+    const updatedData = {
+      store_name: document.getElementById("store_name").value.trim(),
+      description: document.getElementById("description").value.trim(),
+      city: document.getElementById("city").value.trim(),
+      address: document.getElementById("address").value.trim()
+    };
+
+    if (!updatedData.store_name || !updatedData.city) {
+      showMessage("اكتب اسم المتجر والمدينة أولًا.", "error");
+      return;
+    }
+
+    const { error } = await db
+      .from("stores")
+      .update(updatedData)
+      .eq("id", currentStore.id)
+      .eq("owner_id", currentUser.id);
+
+    if (error) {
+      throw error;
+    }
+
+    currentStore = {
+      ...currentStore,
+      ...updatedData
+    };
+
+    showMessage("تم حفظ بيانات المتجر بنجاح.", "success");
+
+  } catch (error) {
+    console.error(error);
+    showMessage("تعذر حفظ البيانات: " + error.message, "error");
+
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "حفظ التعديلات";
+  }
+});
+
+loadStore();
+</script>
+
+</body>
+</html>
