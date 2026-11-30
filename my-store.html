@@ -4,100 +4,446 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#063b30">
-<title>لوحة تحكم متجري | سوق ماتاريا</title>
+<meta name="theme-color" content="#123d32">
+
+<title>لوحة تحكم التاجر | سوق ماتاريا</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f2f6f3;color:#17352d}
-header{background:#063b30;color:white;padding:20px;text-align:center}
-header h1{margin:0;font-size:23px}
-header p{margin:8px 0 0;color:#d6e8df}
-.container{max-width:650px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:16px;box-shadow:0 5px 22px #0000000c;margin-bottom:18px}
-h2{color:#07513d;margin-top:0}
-label{display:block;font-weight:bold;margin:15px 0 7px}
-input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px}
-textarea{min-height:100px;resize:vertical}
-button{border:0;border-radius:9px;padding:13px 18px;font-size:15px;font-weight:bold;cursor:pointer}
-.primary{background:#07513d;color:white;width:100%;margin-top:20px}
-.secondary{background:#e7f0eb;color:#07513d}
-.danger{background:#fff0ed;color:#b3261e}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.actions a{flex:1;text-decoration:none;text-align:center;background:#e7f0eb;color:#07513d;padding:13px;border-radius:9px;font-weight:bold}
-.manage-link{display:block;text-decoration:none;text-align:center;background:#07513d;color:white;padding:15px;border-radius:10px;font-weight:bold;margin-top:15px}
-#message{line-height:1.7;text-align:center}
-.muted{color:#777;font-size:13px;line-height:1.7}
+:root {
+  --green:#123d32;
+  --green2:#1c5948;
+  --gold:#c49a50;
+  --bg:#f5f6f3;
+  --text:#202923;
+  --muted:#778078;
+  --white:#fff;
+  --border:#e8ece8;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+button {
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.container {
+  width:min(1100px,92%);
+  margin:auto;
+}
+
+header {
+  background:#fff;
+  border-bottom:1px solid var(--border);
+}
+
+.nav {
+  min-height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.logo {
+  font-size:21px;
+  font-weight:800;
+  color:var(--green);
+}
+
+.logo span {
+  color:var(--gold);
+}
+
+.nav-label {
+  color:var(--muted);
+  font-size:13px;
+}
+
+main {
+  padding:25px 0 45px;
+}
+
+.banner {
+  position:relative;
+  min-height:260px;
+  border-radius:22px;
+  overflow:hidden;
+  background:#234b3c;
+  display:flex;
+  align-items:flex-end;
+  padding:30px;
+  color:white;
+  margin-bottom:25px;
+}
+
+.banner::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.08)),
+    url("market-banner.jpg") center 52%/cover no-repeat;
+}
+
+.banner-content {
+  position:relative;
+  z-index:1;
+}
+
+.banner small {
+  color:#f0d9aa;
+  font-size:13px;
+}
+
+.banner h1 {
+  font-size:30px;
+  margin:10px 0;
+}
+
+.banner p {
+  color:#f1f1f1;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.welcome {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.welcome h2 {
+  color:var(--green);
+  font-size:21px;
+  margin-bottom:8px;
+}
+
+.welcome p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.store-chip {
+  background:#edf5ef;
+  color:var(--green);
+  padding:10px 15px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.section-title {
+  font-size:19px;
+  color:var(--green);
+  margin:28px 0 15px;
+}
+
+.dashboard-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+
+.dashboard-card {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:23px;
+  display:flex;
+  gap:17px;
+  align-items:flex-start;
+  transition:.2s;
+  min-height:145px;
+}
+
+.dashboard-card:hover {
+  transform:translateY(-3px);
+  border-color:#c8d8ce;
+  box-shadow:0 8px 25px rgba(18,61,50,.07);
+}
+
+.card-icon {
+  width:52px;
+  height:52px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:15px;
+  background:#edf5ef;
+  font-size:25px;
+}
+
+.card-info h3 {
+  color:var(--green);
+  font-size:16px;
+  margin:3px 0 9px;
+}
+
+.card-info p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.card-link {
+  display:inline-block;
+  margin-top:13px;
+  color:var(--green2);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.store-summary {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px;
+  margin-top:25px;
+}
+
+.store-summary h3 {
+  color:var(--green);
+  font-size:17px;
+  margin-bottom:17px;
+}
+
+.summary-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.summary-item span {
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:7px;
+}
+
+.summary-item strong {
+  font-size:14px;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+
+.actions {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-top:25px;
+}
+
+.home-link {
+  color:var(--green);
+  font-size:13px;
+  font-weight:bold;
+}
+
+.logout {
+  border:1px solid #eadada;
+  color:#a33c3c;
+  background:#fff;
+  padding:11px 20px;
+  border-radius:10px;
+  font-size:13px;
+}
+
+.logout:hover {
+  background:#fff4f4;
+}
+
+#message {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  color:var(--muted);
+  text-align:center;
+  line-height:1.8;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:20px 0;
+}
+
+@media(max-width:650px) {
+  .nav {
+    min-height:62px;
+  }
+
+  .logo {
+    font-size:18px;
+  }
+
+  main {
+    padding-top:17px;
+  }
+
+  .banner {
+    min-height:205px;
+    padding:20px;
+    border-radius:17px;
+  }
+
+  .banner h1 {
+    font-size:24px;
+  }
+
+  .welcome {
+    padding:18px;
+  }
+
+  .welcome h2 {
+    font-size:18px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .dashboard-card {
+    min-height:120px;
+    padding:18px;
+  }
+
+  .summary-grid {
+    grid-template-columns:1fr 1fr;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>سوق ماتاريا</h1>
-  <p>لوحة تحكم التاجر</p>
+  <div class="container nav">
+    <div class="logo">سوق <span>ماتاريا</span></div>
+    <div class="nav-label">لوحة تحكم التاجر</div>
+  </div>
 </header>
 
 <main class="container">
 
-  <section class="card">
-    <h2 id="welcome">متجري</h2>
-    <p class="muted">هنا تقدر تراجع بيانات متجرك وتعدّلها.</p>
-    <p id="message">جاري تحميل بيانات المتجر...</p>
-  </section>
+  <div id="message">جارٍ تحميل بيانات متجرك...</div>
 
-  <section class="card" id="storeCard" hidden>
-    <h2>بيانات المتجر</h2>
+  <div id="dashboard" hidden>
 
-    <form id="storeForm">
-      <label for="storeName">اسم المتجر</label>
-      <input id="storeName" required maxlength="100">
+    <section class="banner">
+      <div class="banner-content">
+        <small>مرحباً بك في مجتمع التجار</small>
+        <h1>سوق ماتاريا</h1>
+        <p>مكانك لإدارة متجرك والوصول إلى عملائك</p>
+      </div>
+    </section>
 
-      <label for="description">وصف المتجر</label>
-      <textarea id="description" maxlength="1000"></textarea>
+    <section class="welcome">
+      <div>
+        <h2 id="welcomeTitle">مرحباً بك في متجرك</h2>
+        <p>من هنا تقدر تدير متجرك وتتابع منتجاتك وتعدّل بياناتك.</p>
+      </div>
+      <div class="store-chip">متجر نشط</div>
+    </section>
 
-      <label for="city">المدينة</label>
-      <input id="city" maxlength="100">
+    <h2 class="section-title">إدارة المتجر</h2>
 
-      <label for="address">العنوان</label>
-      <input id="address" maxlength="250">
+    <section class="dashboard-grid">
 
-      <button class="primary" id="saveBtn" type="submit">
-        حفظ التعديلات
-      </button>
-    </form>
+      <a class="dashboard-card" href="manage-products.html">
+        <div class="card-icon">📦</div>
+        <div class="card-info">
+          <h3>إدارة المنتجات</h3>
+          <p>أضف منتجات جديدة، وعدّل الأسعار والصور، وتحكم في ظهور منتجاتك.</p>
+          <span class="card-link">الدخول لإدارة المنتجات ←</span>
+        </div>
+      </a>
+
+      <a class="dashboard-card" href="store-settings.html">
+        <div class="card-icon">🏪</div>
+        <div class="card-info">
+          <h3>بيانات المتجر</h3>
+          <p>عدّل اسم متجرك ووصفه والمدينة والعنوان من صفحة مستقلة.</p>
+          <span class="card-link">تعديل بيانات المتجر ←</span>
+        </div>
+      </a>
+
+    </section>
+
+    <section class="store-summary">
+      <h3>ملخص بيانات متجرك</h3>
+
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span>اسم المتجر</span>
+          <strong id="storeName">—</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>المدينة</span>
+          <strong id="storeCity">—</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>وصف المتجر</span>
+          <strong id="storeDescription">—</strong>
+        </div>
+
+        <div class="summary-item">
+          <span>العنوان</span>
+          <strong id="storeAddress">—</strong>
+        </div>
+      </div>
+    </section>
 
     <div class="actions">
-      <a href="index.html">الصفحة الرئيسية</a>
+      <a class="home-link" href="index.html">← العودة إلى الصفحة الرئيسية</a>
+      <button class="logout" id="logoutBtn">تسجيل الخروج</button>
     </div>
-  </section>
 
-  <section class="card">
-    <h2>إدارة المنتجات</h2>
-    <p class="muted">
-      من هنا هتقدر تضيف منتجات متجرك وتتحكم في الأسعار والصور والأقسام.
-    </p>
-
-    <a class="manage-link" href="manage-products.html">
-      إدارة المنتجات
-    </a>
-  </section>
-
-  <section class="card">
-    <h2>إدارة المتجر</h2>
-    <p class="muted">
-      يمكنك تعديل بيانات متجرك من القسم الموجود بالأعلى.
-    </p>
-    <button class="danger" onclick="logout()">تسجيل الخروج</button>
-  </section>
-
+  </div>
 </main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>
+  جميع الحقوق محفوظة © سوق ماتاريا
+</footer>
 
 <script>
-const SUPABASE_URL = "https://stzfcqwmgtrstmrqpqhe.supabase.co";
-const SUPABASE_KEY = "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
+const SUPABASE_URL =
+  "https://stzfcqwmgtrstmrqpqhe.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -105,126 +451,88 @@ const db = window.supabase.createClient(
 );
 
 const message = document.getElementById("message");
-const storeCard = document.getElementById("storeCard");
-const saveBtn = document.getElementById("saveBtn");
+const dashboard = document.getElementById("dashboard");
 
-let storeId = null;
-
-function showMessage(text, success = false) {
+function showMessage(text) {
+  message.hidden = false;
   message.textContent = text;
-  message.style.color = success ? "#08734f" : "#b3261e";
 }
 
-async function loadStore() {
+async function loadMerchantDashboard() {
   try {
-    const { data: auth, error: authError } =
+    const { data: authData, error: authError } =
       await db.auth.getUser();
 
-    if (authError || !auth.user) {
-      window.location.href = "auth.html";
+    if (authError || !authData.user) {
+      window.location.replace("auth.html");
       return;
     }
 
-    const { data: store, error } = await db
+    const user = authData.user;
+
+    const { data: store, error: storeError } = await db
       .from("stores")
       .select("id,owner_id,store_name,description,city,address")
-      .eq("owner_id", auth.user.id)
+      .eq("owner_id", user.id)
       .maybeSingle();
 
-    if (error) throw error;
-
-    if (!store) {
-      showMessage("لم نعثر على متجر مرتبط بحسابك.");
+    if (storeError) {
+      console.error(storeError);
+      showMessage("حصلت مشكلة أثناء تحميل بيانات المتجر. حاول تحديث الصفحة.");
       return;
     }
 
-    storeId = store.id;
+    if (!store) {
+      showMessage("لم يتم العثور على متجر مرتبط بحسابك. يمكنك إنشاء متجرك أولاً.");
+      setTimeout(() => {
+        window.location.href = "seller.html";
+      }, 2500);
+      return;
+    }
 
-    document.getElementById("welcome").textContent =
-      "مرحبًا بك في متجر " + store.store_name;
+    document.getElementById("welcomeTitle").textContent =
+      "مرحباً بك في متجر " + (store.store_name || "");
 
-    document.getElementById("storeName").value =
-      store.store_name || "";
+    document.getElementById("storeName").textContent =
+      store.store_name || "غير محدد";
 
-    document.getElementById("description").value =
-      store.description || "";
+    document.getElementById("storeCity").textContent =
+      store.city || "غير محدد";
 
-    document.getElementById("city").value =
-      store.city || "المطرية";
+    document.getElementById("storeDescription").textContent =
+      store.description || "لا يوجد وصف";
 
-    document.getElementById("address").value =
-      store.address || "";
+    document.getElementById("storeAddress").textContent =
+      store.address || "غير محدد";
 
-    storeCard.hidden = false;
-    showMessage("تم تحميل بيانات متجرك بنجاح.", true);
+    message.hidden = true;
+    dashboard.hidden = false;
 
   } catch (error) {
-    showMessage("تعذر تحميل المتجر: " + error.message);
+    console.error(error);
+    showMessage("تعذر الاتصال حالياً. تأكد من الإنترنت وحاول مرة أخرى.");
   }
 }
 
-document.getElementById("storeForm").addEventListener(
-  "submit",
-  async function(event) {
-    event.preventDefault();
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  const button = document.getElementById("logoutBtn");
+  button.disabled = true;
+  button.textContent = "جارٍ تسجيل الخروج...";
 
-    if (!storeId) return;
-
-    saveBtn.disabled = true;
-    showMessage("جاري حفظ التعديلات...", true);
-
-    try {
-      const { data: auth, error: authError } =
-        await db.auth.getUser();
-
-      if (authError || !auth.user) {
-        throw new Error("انتهت جلسة الدخول. سجّل الدخول مرة أخرى.");
-      }
-
-      const updates = {
-        store_name: document.getElementById("storeName").value.trim(),
-        description: document.getElementById("description").value.trim(),
-        city: document.getElementById("city").value.trim(),
-        address: document.getElementById("address").value.trim()
-      };
-
-      if (!updates.store_name) {
-        throw new Error("اكتب اسم المتجر.");
-      }
-
-      const { error } = await db
-        .from("stores")
-        .update(updates)
-        .eq("id", storeId)
-        .eq("owner_id", auth.user.id);
-
-      if (error) throw error;
-
-      document.getElementById("welcome").textContent =
-        "مرحبًا بك في متجر " + updates.store_name;
-
-      showMessage("تم حفظ تعديلات متجرك بنجاح.", true);
-
-    } catch (error) {
-      showMessage("لم يتم الحفظ: " + error.message);
-    } finally {
-      saveBtn.disabled = false;
-    }
-  }
-);
-
-async function logout() {
   const { error } = await db.auth.signOut();
 
   if (error) {
-    showMessage("تعذر تسجيل الخروج: " + error.message);
+    console.error(error);
+    button.disabled = false;
+    button.textContent = "تسجيل الخروج";
+    alert("لم نتمكن من تسجيل الخروج. حاول مرة أخرى.");
     return;
   }
 
-  window.location.href = "auth.html";
-}
+  window.location.replace("auth.html");
+});
 
-loadStore();
+loadMerchantDashboard();
 </script>
 
 </body>
