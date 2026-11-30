@@ -73,13 +73,19 @@ font-weight:900;
 .logo{font-size:19px;font-weight:900;color:var(--green)}
 .logo small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
 
-.actions{display:flex;gap:8px}
-.btn{border-radius:10px;padding:11px 14px;font-weight:bold}
+.actions{display:flex;gap:8px;align-items:center}
+.btn{
+display:inline-block;
+border-radius:10px;
+padding:11px 14px;
+font-weight:bold;
+text-align:center;
+}
 .green{background:var(--green);color:white}
 .soft{background:var(--light);color:var(--green)}
 .gold{background:var(--gold);color:#263328}
 
-/* البانر الرئيسي الجديد */
+/* البانر الرئيسي */
 .main-banner{
 width:100%;
 margin-top:20px;
@@ -95,7 +101,7 @@ width:100%;
 height:auto;
 }
 
-/* أدوات البحث أسفل البانر */
+/* أدوات البحث */
 .hero-tools{
 margin-top:18px;
 background:white;
@@ -349,7 +355,7 @@ gap:15px;
 
 .seller-banner h2{font-size:20px}
 .seller-banner p{font-size:12px;color:#d5e4dc;line-height:1.8;margin-top:6px}
-.seller-banner button{background:var(--gold);color:#243329}
+.seller-banner .btn{background:var(--gold);color:#243329}
 
 footer{
 margin-top:48px;
@@ -395,6 +401,8 @@ header{padding:12px 4%}
 .logo-mark{width:42px;height:42px}
 .btn{padding:9px;font-size:11px}
 
+.actions{gap:6px}
+
 .main-banner{margin-top:12px;border-radius:12px}
 
 .hero-tools{padding:15px}
@@ -434,21 +442,19 @@ MATARIA MARKET
 </div>
 
 <div class="actions">
-<button class="btn soft" onclick="showComingSoon()">حسابي</button>
-<button class="btn green" onclick="showComingSoon()">ابدأ البيع</button>
+<a class="btn soft" href="auth.html">حسابي</a>
+<a class="btn green" href="seller.html">ابدأ البيع</a>
 </div>
 </header>
 
 <main class="container">
 
-<!-- البانر الرئيسي -->
 <section class="main-banner">
 <img src="mataria-banner.png"
 alt="سوق المطرية - MATARIA MARKET"
 onerror="this.style.display='none';this.parentElement.style.background='#e8eee9';">
 </section>
 
-<!-- البحث وأزرار التنقل -->
 <section class="hero-tools">
 <div class="hero-tools-content">
 <div>
@@ -458,7 +464,7 @@ onerror="this.style.display='none';this.parentElement.style.background='#e8eee9'
 
 <div class="hero-buttons">
 <a class="hero-primary" href="#categories">اكتشف الأقسام</a>
-<a class="hero-secondary" href="#seller">ابدأ البيع</a>
+<a class="hero-secondary" href="seller.html">ابدأ البيع</a>
 </div>
 </div>
 
@@ -535,7 +541,7 @@ onerror="this.style.display='none';this.parentElement.style.background='#e8eee9'
 <p>أنشئ متجرك واعرض منتجاتك لعملاء من كل أنحاء الدقهلية.</p>
 </div>
 
-<button class="btn" onclick="showComingSoon()">افتح متجرك</button>
+<a class="btn" href="seller.html">افتح متجرك</a>
 
 </section>
 
@@ -595,10 +601,6 @@ onerror="this.style.display='none';this.parentElement.style.background='#e8eee9'
 <script src="products.js"></script>
 
 <script>
-
-function showComingSoon(){
-alert("هذه الخدمة قيد التجهيز وسيتم تفعيلها قريبًا في سوق المطرية.");
-}
 
 function showCategories(){
 
