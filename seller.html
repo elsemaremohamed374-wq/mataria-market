@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#063b30">
+<title>افتح متجرك | سوق ماتاريا</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+body {
+  margin: 0;
+  padding: 20px;
+  background: #f2f6f3;
+  color: #17352d;
+}
+.container {
+  max-width: 520px;
+  margin: 35px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px #00000012;
+}
+h1 {
+  text-align: center;
+  color: #07513d;
+}
+.subtitle {
+  text-align: center;
+  color: #777;
+  line-height: 1.7;
+}
+label {
+  display: block;
+  margin: 16px 0 7px;
+  font-weight: bold;
+}
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  font-size: 15px;
+}
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #07513d;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+#message {
+  text-align: center;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+a {
+  display: block;
+  text-align: center;
+  color: #07513d;
+  text-decoration: none;
+  margin-top: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>افتح متجرك في سوق ماتاريا</h1>
+  <p class="subtitle">
+    اعرض منتجاتك وخدماتك وابدأ الوصول إلى عملاء المطرية.
+  </p>
+
+  <form id="storeForm">
+    <label for="storeName">اسم المتجر *</label>
+    <input id="storeName" type="text" required maxlength="100"
+      placeholder="اكتب اسم متجرك">
+
+    <label for="description">وصف المتجر</label>
+    <textarea id="description" maxlength="1000"
+      placeholder="اكتب نبذة عن نشاطك ومنتجاتك"></textarea>
+
+    <label for="phone">رقم الهاتف للتواصل</label>
+    <input id="phone" type="tel" maxlength="30"
+      placeholder="01xxxxxxxxx">
+
+    <label for="city">المدينة</label>
+    <input id="city" type="text" value="المطرية">
+
+    <label for="address">العنوان</label>
+    <input id="address" type="text"
+      placeholder="المنطقة أو الشارع">
+
+    <button id="submitBtn" type="submit">إنشاء المتجر</button>
+  </form>
+
+  <p id="message" aria-live="polite"></p>
+
+  <a href="index.html">العودة إلى الصفحة الرئيسية</a>
+  <a href="auth.html">تسجيل الدخول بحساب آخر</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://stzfcqwmgtrstmrqpqhe.supabase.co";
+const SUPABASE_KEY = "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const form = document.getElementById("storeForm");
+const message = document.getElementById("message");
+const submitBtn = document.getElementById("submitBtn");
+
+function showMessage(text, success = false) {
+  message.textContent = text;
+  message.style.color = success ? "#08734f" : "#b3261e";
+}
+
+async function checkLogin() {
+  const { data, error } = await supabaseClient.auth.getUser();
+
+  if (error || !data.user) {
+    showMessage("يجب تسجيل الدخول أولاً لفتح متجر.");
+    form.style.display = "none";
+    setTimeout(() => {
+      window.location.href = "auth.html";
+    }, 1800);
+    return;
+  }
+
+  const { data: existingStore, error: storeError } =
+    await supabaseClient
+      .from("stores")
+      .select("id, store_name")
+      .eq("owner_id", data.user.id)
+      .maybeSingle();
+
+  if (storeError) {
+    showMessage("تعذر التحقق من متجرك: " + storeError.message);
+    return;
+  }
+
+  if (existingStore) {
+    showMessage("لديك متجر بالفعل: " + existingStore.store_name, true);
+    form.style.display = "none";
+    return;
+  }
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  submitBtn.disabled = true;
+  showMessage("جاري إنشاء المتجر...", true);
+
+  try {
+    const { data: authData, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !authData.user) {
+      throw new Error("يجب تسجيل الدخول أولاً.");
+    }
+
+    const storeName =
+      document.getElementById("storeName").value.trim();
+
+    if (!storeName) {
+      throw new Error("اكتب اسم المتجر.");
+    }
+
+    const storeData = {
+      owner_id: authData.user.id,
+      store_name: storeName,
+      description:
+        document.getElementById("description").value.trim() || null,
+      city:
+        document.getElementById("city").value.trim() || "المطرية",
+      address:
+        document.getElementById("address").value.trim() || null
+    };
+
+    const { data, error } = await supabaseClient
+      .from("stores")
+      .insert(storeData)
+      .select("id, store_name")
+      .single();
+
+    if (error) throw error;
+
+    showMessage(
+      "تم إنشاء متجرك بنجاح: " + data.store_name,
+      true
+    );
+
+    form.reset();
+    document.getElementById("city").value = "المطرية";
+    form.style.display = "none";
+
+  } catch (error) {
+    showMessage("لم يتم إنشاء المتجر: " + error.message);
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+checkLogin();
+</script>
+
+</body>
+  </html>
+  
