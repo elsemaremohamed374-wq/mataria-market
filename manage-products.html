@@ -1119,30 +1119,194 @@ async function uploadImages(files) {
    حفظ المنتج
 ====================================== */
 
-async function saveProduct(event) {
+/* ======================================
+   حفظ المنتج
+====================================== */
 
+async function saveProduct(event) {
   event.preventDefault();
 
   if (!currentUser || !currentStore) {
-
-    showMessage(
-      "انتظر حتى يتم تحميل بيانات المتجر.",
-      "error"
-    );
-
+    showMessage("انتظر حتى يتم تحميل بيانات المتجر.", "error");
     return;
   }
 
-  const name =
-    $("productName").value.trim();
+  const name = $("productName").value.trim();
+  const price = Number($("productPrice").value);
+  const oldPriceValue = $("productOldPrice").value;
+  const oldPrice = oldPriceValue === "" ? null : Number(oldPriceValue);
+  const category = $("productCategory").value;
+  const description = $("productDescription").value.trim();
+  const files = Array.from($("productImages").files || []);
 
-  const price =
-    Number($("productPrice").value);
+  if (!name || !category || !Number.isFinite(price) || price <= 0) {
+    showMessage("أدخل اسم المنتج والسعر واختر القسم.", "error");
+    return;
+  }
 
-  const oldPriceValue =
-    $("productOldPrice").value;
+  if (oldPrice !== null && (!Number.isFinite(oldPrice) || oldPrice < 0)) {
+    showMessage("السعر قبل الخصم غير صحيح.", "error");
+    return;
+  }
 
-  const oldPrice =
-    oldPriceValue === ""
-      ? null
-      :
+  if (files.length > 5) {
+    showMessage("يمكن اختيار 5 صور كحد أقصى.", "error");
+    return;
+  }
+
+  const saveButton = $("saveBtn");
+  const originalText = saveButton.textContent;
+  const wasEditing = Boolean(editingProduct);
+
+  saveButton.disabled = true;
+  saveButton.textContent = "جاري الحفظ...";
+
+  try {
+    let imageUrls = wasEditing ? [...oldImages] : [];
+
+    if (files.length > 0) {
+      imageUrls = await uploadImages(files);
+    }
+
+    const productData = {
+      name,
+      price,
+      old_price: oldPrice,
+      category,
+      description,
+      images: imageUrls
+    };
+
+    if (wasEditing) {
+      const { error } = await db
+        .from("products")
+        .update(productData)
+        .eq("id", editingProduct.id)
+        .eq("owner_id", currentUser.id)
+        .eq("store_id", currentStore.id);
+
+      if (error) throw error;
+
+      showMessage("تم تعديل المنتج بنجاح.");
+    } else {
+      const { error } = await db
+        .from("products")
+        .insert({
+          ...productData,
+          store_id: currentStore.id,
+          owner_id: currentUser.id,
+          status: "published"
+        });
+
+      if (error) throw error;
+
+      showMessage("تمت إضافة المنتج بنجاح.");
+    }
+
+    closeForm();
+    await loadProducts();
+
+  } catch (error) {
+    console.error(error);
+    showMessage("لم يتم حفظ المنتج: " + error.message, "error");
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = originalText;
+  }
+}
+
+/* تغيير حالة المنتج */
+async function toggleProductStatus(product) {
+  const newStatus =
+    product.status === "published" ? "hidden" : "published";
+
+  try {
+    const { error } = await db
+      .from("products")
+      .update({ status: newStatus })
+      .eq("id", product.id)
+      .eq("owner_id", currentUser.id)
+      .eq("store_id", currentStore.id);
+
+    if (error) throw error;
+
+    showMessage("تم تحديث حالة المنتج بنجاح.");
+    await loadProducts();
+
+  } catch (error) {
+    console.error(error);
+    showMessage("تعذر تغيير حالة المنتج: " + error.message, "error");
+  }
+}
+
+/* حذف المنتج */
+async function deleteProduct(product) {
+  if (!confirm("هل تريد حذف المنتج " + product.name + "؟")) return;
+
+  try {
+    const { error } = await db
+      .from("products")
+      .delete()
+      .eq("id", product.id)
+      .eq("owner_id", currentUser.id)
+      .eq("store_id", currentStore.id);
+
+    if (error) throw error;
+
+    showMessage("تم حذف المنتج بنجاح.");
+    await loadProducts();
+
+  } catch (error) {
+    console.error(error);
+    showMessage("تعذر حذف المنتج: " + error.message, "error");
+  }
+}
+
+/* ربط أزرار المنتجات */
+$("productsContainer").addEventListener("click", function(event) {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+
+  const product = products.find(
+    p => String(p.id) === button.dataset.id
+  );
+
+  if (!product) return;
+
+  if (button.dataset.action === "edit") {
+    openForm(product);
+  }
+
+  if (button.dataset.action === "toggle") {
+    toggleProductStatus(product);
+  }
+
+  if (button.dataset.action === "delete") {
+    deleteProduct(product);
+  }
+});
+
+/* زر إضافة منتج */
+$("openFormBtn").addEventListener("click", function() {
+  openForm();
+});
+
+/* زر الإلغاء */
+$("cancelBtn").addEventListener("click", function() {
+  closeForm();
+});
+
+/* نموذج الحفظ */
+$("productForm").addEventListener("submit", saveProduct);
+
+/* البحث والفلترة */
+$("searchInput").addEventListener("input", renderProducts);
+$("filterStatus").addEventListener("change", renderProducts);
+
+/* تشغيل الصفحة */
+loadCategories();
+initializePage();
+
+</script>
+</body>
+</html>
