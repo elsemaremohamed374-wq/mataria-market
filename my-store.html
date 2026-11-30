@@ -9,53 +9,36 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
+:root{
   --green:#123d32;
   --green2:#1c5948;
   --gold:#c49a50;
   --bg:#f5f6f3;
   --text:#202923;
   --muted:#778078;
-  --white:#fff;
   --border:#e8ece8;
 }
 
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+*{box-sizing:border-box;margin:0;padding:0}
 
-body {
+body{
   font-family:Tahoma,Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
 }
 
-a {
-  text-decoration:none;
-  color:inherit;
-}
+a{text-decoration:none;color:inherit}
+button,select,input{font-family:inherit}
+button{cursor:pointer}
 
-button, select, input {
-  font-family:inherit;
-}
+.container{width:min(1100px,92%);margin:auto}
 
-button {
-  cursor:pointer;
-}
-
-.container {
-  width:min(1100px,92%);
-  margin:auto;
-}
-
-header {
+header{
   background:#fff;
   border-bottom:1px solid var(--border);
 }
 
-.nav {
+.nav{
   min-height:72px;
   display:flex;
   align-items:center;
@@ -63,26 +46,19 @@ header {
   gap:15px;
 }
 
-.logo {
+.logo{
   font-size:21px;
   font-weight:800;
   color:var(--green);
 }
 
-.logo span {
-  color:var(--gold);
-}
+.logo span{color:var(--gold)}
 
-.nav-label {
-  color:var(--muted);
-  font-size:13px;
-}
+.nav-label{color:var(--muted);font-size:13px}
 
-main {
-  padding:25px 0 45px;
-}
+main{padding:25px 0 45px}
 
-.banner {
+.banner{
   position:relative;
   min-height:260px;
   border-radius:22px;
@@ -95,7 +71,7 @@ main {
   margin-bottom:25px;
 }
 
-.banner::before {
+.banner::before{
   content:"";
   position:absolute;
   inset:0;
@@ -104,28 +80,12 @@ main {
     url("market-banner.jpg") center 52%/cover no-repeat;
 }
 
-.banner-content {
-  position:relative;
-  z-index:1;
-}
+.banner-content{position:relative;z-index:1}
+.banner small{color:#f0d9aa;font-size:13px}
+.banner h1{font-size:30px;margin:10px 0}
+.banner p{color:#f1f1f1;font-size:14px;line-height:1.8}
 
-.banner small {
-  color:#f0d9aa;
-  font-size:13px;
-}
-
-.banner h1 {
-  font-size:30px;
-  margin:10px 0;
-}
-
-.banner p {
-  color:#f1f1f1;
-  font-size:14px;
-  line-height:1.8;
-}
-
-.welcome {
+.welcome{
   background:#fff;
   border:1px solid var(--border);
   border-radius:18px;
@@ -138,19 +98,10 @@ main {
   flex-wrap:wrap;
 }
 
-.welcome h2 {
-  color:var(--green);
-  font-size:21px;
-  margin-bottom:8px;
-}
+.welcome h2{color:var(--green);font-size:21px;margin-bottom:8px}
+.welcome p{color:var(--muted);font-size:13px;line-height:1.8}
 
-.welcome p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-}
-
-.store-chip {
+.store-chip{
   background:#edf5ef;
   color:var(--green);
   padding:10px 15px;
@@ -159,19 +110,19 @@ main {
   font-weight:bold;
 }
 
-.section-title {
+.section-title{
   font-size:19px;
   color:var(--green);
   margin:28px 0 15px;
 }
 
-.dashboard-grid {
+.dashboard-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:16px;
 }
 
-.dashboard-card {
+.dashboard-card{
   background:#fff;
   border:1px solid var(--border);
   border-radius:18px;
@@ -183,13 +134,13 @@ main {
   min-height:145px;
 }
 
-.dashboard-card:hover {
+.dashboard-card:hover{
   transform:translateY(-3px);
   border-color:#c8d8ce;
   box-shadow:0 8px 25px rgba(18,61,50,.07);
 }
 
-.card-icon {
+.card-icon{
   width:52px;
   height:52px;
   flex-shrink:0;
@@ -200,19 +151,19 @@ main {
   font-size:25px;
 }
 
-.card-info h3 {
+.card-info h3{
   color:var(--green);
   font-size:16px;
   margin:3px 0 9px;
 }
 
-.card-info p {
+.card-info p{
   color:var(--muted);
   font-size:12px;
   line-height:1.8;
 }
 
-.card-link {
+.card-link{
   display:inline-block;
   margin-top:13px;
   color:var(--green2);
@@ -220,7 +171,7 @@ main {
   font-weight:bold;
 }
 
-.store-summary {
+.store-summary,.ads-section{
   background:#fff;
   border:1px solid var(--border);
   border-radius:18px;
@@ -228,96 +179,77 @@ main {
   margin-top:25px;
 }
 
-.store-summary h3 {
+.store-summary h3,.ads-section h3{
   color:var(--green);
-  font-size:17px;
+  font-size:19px;
   margin-bottom:17px;
 }
 
-.summary-grid {
+.summary-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:18px;
 }
 
-.summary-item span {
+.summary-item span{
   display:block;
   color:var(--muted);
   font-size:12px;
   margin-bottom:7px;
 }
 
-.summary-item strong {
+.summary-item strong{
   font-size:14px;
   font-weight:600;
   overflow-wrap:anywhere;
 }
 
-.ads-section {
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:22px;
-  margin-top:25px;
-}
-
-.ads-section h3 {
-  color:var(--green);
-  font-size:19px;
-  margin-bottom:10px;
-}
-
-.ads-intro {
+.ads-intro{
   color:var(--muted);
   font-size:13px;
   line-height:1.9;
   margin-bottom:18px;
 }
 
-.ad-plans {
+.ad-plans{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:12px;
 }
 
-.plan {
+.plan{
   border:1px solid var(--border);
   border-radius:14px;
   padding:17px;
   background:#fff;
 }
 
-.plan.free {
+.plan.free{
   background:#f0f7f1;
   border-color:#c8dfce;
 }
 
-.plan h4 {
-  color:var(--green);
-  margin-bottom:10px;
-  font-size:15px;
-}
-
-.plan .price {
+.plan h4{color:var(--green);margin-bottom:10px;font-size:15px}
+.plan .price{
   font-size:25px;
   font-weight:bold;
   color:var(--green);
   margin-bottom:8px;
 }
 
-.plan p {
+.plan p{
   font-size:12px;
   color:var(--muted);
   line-height:1.8;
 }
 
-.ad-form {
+.ad-form{
   margin-top:22px;
   border-top:1px solid var(--border);
   padding-top:20px;
 }
 
-.ad-form label {
+.ad-form label{
   display:block;
   color:var(--green);
   font-weight:bold;
@@ -325,8 +257,7 @@ main {
   margin:14px 0 7px;
 }
 
-.ad-form select,
-.ad-form input {
+.ad-form select,.ad-form input{
   width:100%;
   padding:13px;
   border:1px solid #dce4dd;
@@ -336,12 +267,11 @@ main {
   outline:none;
 }
 
-.ad-form select:focus,
-.ad-form input:focus {
+.ad-form select:focus,.ad-form input:focus{
   border-color:var(--green2);
 }
 
-.payment-note {
+.payment-note{
   background:#f5f7f4;
   border-radius:10px;
   padding:13px;
@@ -351,7 +281,7 @@ main {
   margin-top:12px;
 }
 
-.primary-btn {
+.primary-btn{
   width:100%;
   padding:14px;
   margin-top:18px;
@@ -363,30 +293,24 @@ main {
   font-weight:bold;
 }
 
-.primary-btn:disabled {
-  opacity:.6;
-  cursor:wait;
-}
+.primary-btn:disabled{opacity:.6;cursor:wait}
 
-#adsMessage {
+#adsMessage{
   margin-top:14px;
   text-align:center;
   font-size:13px;
   line-height:1.8;
 }
 
-.ad-list {
+.ad-list{
   margin-top:25px;
   border-top:1px solid var(--border);
   padding-top:20px;
 }
 
-.ad-list h4 {
-  color:var(--green);
-  margin-bottom:13px;
-}
+.ad-list h4{color:var(--green);margin-bottom:13px}
 
-.ad-item {
+.ad-item{
   border:1px solid var(--border);
   border-radius:12px;
   padding:14px;
@@ -394,7 +318,7 @@ main {
   background:#fff;
 }
 
-.ad-item-top {
+.ad-item-top{
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -403,19 +327,10 @@ main {
   margin-bottom:9px;
 }
 
-.ad-item strong {
-  color:var(--green);
-  font-size:13px;
-}
+.ad-item strong{color:var(--green);font-size:13px}
+.ad-item p{color:var(--muted);font-size:12px;line-height:1.8;overflow-wrap:anywhere}
 
-.ad-item p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.8;
-  overflow-wrap:anywhere;
-}
-
-.status {
+.status{
   display:inline-block;
   padding:6px 10px;
   border-radius:20px;
@@ -425,29 +340,13 @@ main {
   font-weight:bold;
 }
 
-.status.active {
-  background:#e4f4e8;
-  color:#176b37;
-}
+.status.active{background:#e4f4e8;color:#176b37}
+.status.rejected{background:#fcebea;color:#a33131}
+.status.pending,.status.pending_payment{background:#fff4df;color:#926117}
 
-.status.rejected {
-  background:#fcebea;
-  color:#a33131;
-}
+.no-ads{color:var(--muted);font-size:13px;line-height:1.8}
 
-.status.pending,
-.status.pending_payment {
-  background:#fff4df;
-  color:#926117;
-}
-
-.no-ads {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.8;
-}
-
-.actions {
+.actions{
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -456,13 +355,9 @@ main {
   margin-top:25px;
 }
 
-.home-link {
-  color:var(--green);
-  font-size:13px;
-  font-weight:bold;
-}
+.home-link{color:var(--green);font-size:13px;font-weight:bold}
 
-.logout {
+.logout{
   border:1px solid #eadada;
   color:#a33c3c;
   background:#fff;
@@ -471,11 +366,9 @@ main {
   font-size:13px;
 }
 
-.logout:hover {
-  background:#fff4f4;
-}
+.logout:hover{background:#fff4f4}
 
-#message {
+#message{
   background:#fff;
   border:1px solid var(--border);
   border-radius:14px;
@@ -483,71 +376,31 @@ main {
   color:var(--muted);
   text-align:center;
   line-height:1.8;
+  overflow-wrap:anywhere;
 }
 
-footer {
+footer{
   text-align:center;
   color:var(--muted);
   font-size:11px;
   padding:20px 0;
 }
 
-[hidden] {
-  display:none !important;
-}
+[hidden]{display:none!important}
 
-@media(max-width:650px) {
-  .nav {
-    min-height:62px;
-  }
-
-  .logo {
-    font-size:18px;
-  }
-
-  main {
-    padding-top:17px;
-  }
-
-  .banner {
-    min-height:205px;
-    padding:20px;
-    border-radius:17px;
-  }
-
-  .banner h1 {
-    font-size:24px;
-  }
-
-  .welcome {
-    padding:18px;
-  }
-
-  .welcome h2 {
-    font-size:18px;
-  }
-
-  .dashboard-grid {
-    grid-template-columns:1fr;
-    gap:12px;
-  }
-
-  .dashboard-card {
-    min-height:120px;
-    padding:18px;
-  }
-
-  .summary-grid {
-    grid-template-columns:1fr 1fr;
-  }
-
-  .ad-plans {
-    grid-template-columns:1fr;
-  }
-
-  .ads-section {
-    padding:17px;
-  }
+@media(max-width:650px){
+  .nav{min-height:62px}
+  .logo{font-size:18px}
+  main{padding-top:17px}
+  .banner{min-height:205px;padding:20px;border-radius:17px}
+  .banner h1{font-size:24px}
+  .welcome{padding:18px}
+  .welcome h2{font-size:18px}
+  .dashboard-grid{grid-template-columns:1fr;gap:12px}
+  .dashboard-card{min-height:120px;padding:18px}
+  .summary-grid{grid-template-columns:1fr 1fr}
+  .ad-plans{grid-template-columns:1fr}
+  .ads-section{padding:17px}
 }
 </style>
 </head>
@@ -649,9 +502,7 @@ footer {
             <option value="cash">دفع نقدي للإدارة</option>
           </select>
 
-          <label for="paymentReference">
-            رقم التحويل أو ملاحظة الدفع
-          </label>
+          <label for="paymentReference">رقم التحويل أو ملاحظة الدفع</label>
           <input
             id="paymentReference"
             type="text"
@@ -718,21 +569,14 @@ footer {
   </div>
 </main>
 
-<footer>
-  جميع الحقوق محفوظة © سوق ماتاريا
-</footer>
+<footer>جميع الحقوق محفوظة © سوق ماتاريا</footer>
 
 <script>
-const SUPABASE_URL =
-  "https://stzfcqwmgtrstmrqpqhe.supabase.co";
+"use strict";
 
-const SUPABASE_KEY =
-  "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+/* إعداد Supabase */
+const SUPABASE_URL = "https://stzfcqwmgtrstmrqpqhe.supabase.co";
+const SUPABASE_KEY = "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
 
 const message = document.getElementById("message");
 const dashboard = document.getElementById("dashboard");
@@ -746,9 +590,25 @@ const adSubmitBtn = document.getElementById("adSubmitBtn");
 const adsMessage = document.getElementById("adsMessage");
 const myAds = document.getElementById("myAds");
 
+let db = null;
 let currentUser = null;
 let currentStore = null;
 let hasUsedFreeTrial = false;
+
+/* منع الانتظار إلى ما لا نهاية */
+function withTimeout(promise, milliseconds, label) {
+  let timer;
+
+  const timeout = new Promise((resolve, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error(label + " - انتهت مهلة الاتصال. تحقق من الإنترنت وحاول مرة أخرى."));
+    }, milliseconds);
+  });
+
+  return Promise.race([promise, timeout]).finally(() => {
+    clearTimeout(timer);
+  });
+}
 
 function showMessage(text) {
   message.hidden = false;
@@ -766,10 +626,12 @@ function updateAdForm() {
   paymentFields.hidden = !isWeekly;
   paymentReference.required = false;
 
-  if (isWeekly) {
-    adSubmitBtn.textContent = "إرسال طلب الإعلان الأسبوعي - 100 جنيه";
-  } else {
-    adSubmitBtn.textContent = "طلب الإعلان المجاني لمدة 3 أيام";
+  adSubmitBtn.textContent = isWeekly
+    ? "إرسال طلب الإعلان الأسبوعي - 100 جنيه"
+    : "طلب الإعلان المجاني لمدة 3 أيام";
+
+  if (hasUsedFreeTrial && !isWeekly) {
+    adSubmitBtn.textContent = "العرض المجاني مستخدم بالفعل";
   }
 }
 
@@ -785,7 +647,7 @@ function statusText(status) {
     completed: "انتهت مدة الإعلان"
   };
 
-  return labels[status] || status;
+  return labels[status] || status || "غير محدد";
 }
 
 function planText(plan) {
@@ -807,103 +669,130 @@ function methodText(method) {
 function formatDate(value) {
   if (!value) return "لم يحدد بعد";
 
-  return new Date(value).toLocaleDateString("ar-EG", {
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) return "غير محدد";
+
+  return date.toLocaleDateString("ar-EG", {
     year: "numeric",
     month: "short",
     day: "numeric"
   });
 }
 
+/* تحميل طلبات الإعلانات */
 async function loadMyAds() {
   myAds.textContent = "جارٍ تحميل طلبات الإعلانات...";
 
-  const { data, error } = await db
-    .from("ad_campaigns")
-    .select(
-      "id,plan,amount,payment_method,payment_reference,status,created_at,starts_at,ends_at"
-    )
-    .eq("owner_id", currentUser.id)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Ads loading error:", error);
-    myAds.textContent = "تعذر تحميل طلبات الإعلانات.";
-    return;
-  }
-
-  hasUsedFreeTrial = (data || []).some(
-    item => item.plan === "free_trial"
-  );
-
-  if (!data || data.length === 0) {
-    myAds.textContent = "لم ترسل أي طلب إعلان حتى الآن.";
-    updateAdForm();
-    return;
-  }
-
-  myAds.replaceChildren();
-
-  data.forEach(item => {
-    const card = document.createElement("div");
-    card.className = "ad-item";
-
-    const top = document.createElement("div");
-    top.className = "ad-item-top";
-
-    const title = document.createElement("strong");
-    title.textContent = planText(item.plan);
-
-    const status = document.createElement("span");
-    status.className = "status " + item.status;
-    status.textContent = statusText(item.status);
-
-    top.append(title, status);
-
-    const details = document.createElement("p");
-
-    details.textContent =
-      "السعر: " + item.amount + " جنيه" +
-      " | طريقة الدفع: " + methodText(item.payment_method) +
-      " | تاريخ الطلب: " + formatDate(item.created_at) +
-      " | بداية الإعلان: " + formatDate(item.starts_at) +
-      " | نهاية الإعلان: " + formatDate(item.ends_at);
-
-    card.append(top, details);
-    myAds.appendChild(card);
-  });
-
-  updateAdForm();
-}
-
-async function loadMerchantDashboard() {
-  message.hidden = false;
-  dashboard.hidden = true;
-  showMessage("جارٍ تحميل بيانات متجرك...");
-
   try {
-    const { data: authData, error: authError } =
-      await db.auth.getUser();
+    const result = await withTimeout(
+      db.from("ad_campaigns")
+        .select("id,plan,amount,payment_method,payment_reference,status,created_at,starts_at,ends_at")
+        .eq("owner_id", currentUser.id)
+        .order("created_at", { ascending: false }),
+      15000,
+      "تحميل الإعلانات"
+    );
 
-    if (authError) {
-      throw authError;
+    const { data, error } = result;
+
+    if (error) throw error;
+
+    hasUsedFreeTrial = (data || []).some(
+      item => item.plan === "free_trial"
+    );
+
+    if (!data || data.length === 0) {
+      myAds.textContent = "لم ترسل أي طلب إعلان حتى الآن.";
+      updateAdForm();
+      return;
     }
 
-    if (!authData.user) {
-      window.location.replace("auth.html");
+    myAds.replaceChildren();
+
+    data.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "ad-item";
+
+      const top = document.createElement("div");
+      top.className = "ad-item-top";
+
+      const title = document.createElement("strong");
+      title.textContent = planText(item.plan);
+
+      const status = document.createElement("span");
+      status.className = "status " + item.status;
+      status.textContent = statusText(item.status);
+
+      top.append(title, status);
+
+      const details = document.createElement("p");
+
+      details.textContent =
+        "السعر: " + item.amount + " جنيه" +
+        " | طريقة الدفع: " + methodText(item.payment_method) +
+        " | تاريخ الطلب: " + formatDate(item.created_at) +
+        " | بداية الإعلان: " + formatDate(item.starts_at) +
+        " | نهاية الإعلان: " + formatDate(item.ends_at);
+
+      card.append(top, details);
+      myAds.appendChild(card);
+    });
+
+    updateAdForm();
+
+  } catch (error) {
+    console.error("Ads loading error:", error);
+    myAds.textContent = "تعذر تحميل طلبات الإعلانات: " + error.message;
+  }
+}
+
+/* تحميل بيانات لوحة التاجر */
+async function loadMerchantDashboard() {
+  showMessage("جارٍ التحقق من تسجيل دخولك...");
+  dashboard.hidden = true;
+
+  try {
+    if (!window.supabase || !window.supabase.createClient) {
+      throw new Error("مكتبة Supabase لم يتم تحميلها. تحقق من اتصال الإنترنت.");
+    }
+
+    const authResult = await withTimeout(
+      db.auth.getUser(),
+      15000,
+      "التحقق من تسجيل الدخول"
+    );
+
+    const { data: authData, error: authError } = authResult;
+
+    if (authError) throw authError;
+
+    if (!authData || !authData.user) {
+      showMessage("لم يتم العثور على جلسة تسجيل دخول. سيتم تحويلك لصفحة الدخول.");
+
+      setTimeout(() => {
+        window.location.replace("auth.html");
+      }, 1800);
+
       return;
     }
 
     currentUser = authData.user;
 
-    const { data: store, error: storeError } = await db
-      .from("stores")
-      .select("id,owner_id,store_name,description,city,address")
-      .eq("owner_id", currentUser.id)
-      .maybeSingle();
+    showMessage("تم التحقق من الحساب. جارٍ تحميل بيانات المتجر...");
 
-    if (storeError) {
-      throw storeError;
-    }
+    const storeResult = await withTimeout(
+      db.from("stores")
+        .select("id,owner_id,store_name,description,city,address")
+        .eq("owner_id", currentUser.id)
+        .maybeSingle(),
+      15000,
+      "تحميل بيانات المتجر"
+    );
+
+    const { data: store, error: storeError } = storeResult;
+
+    if (storeError) throw storeError;
 
     if (!store) {
       showMessage("لم يتم العثور على متجر مرتبط بحسابك. سيتم تحويلك لإنشاء متجرك.");
@@ -935,20 +824,21 @@ async function loadMerchantDashboard() {
     dashboard.hidden = false;
     message.hidden = true;
 
-    await loadMyAds();
+    updateAdForm();
+
+    loadMyAds();
 
   } catch (error) {
     console.error("Merchant dashboard error:", error);
 
     showMessage(
       "تعذر تحميل بيانات المتجر: " +
-      (error.message || "حدث خطأ غير معروف") +
-      ". حاول تحديث الصفحة."
+      (error.message || "حدث خطأ غير معروف")
     );
   }
 }
 
-// إرسال طلب إعلان
+/* إرسال طلب إعلان */
 adForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
@@ -966,6 +856,7 @@ adForm.addEventListener("submit", async function(event) {
   }
 
   const method = isFree ? null : paymentMethod.value;
+
   const reference = isFree
     ? null
     : paymentReference.value.trim() || null;
@@ -986,45 +877,17 @@ adForm.addEventListener("submit", async function(event) {
   showAdsMessage("جاري إرسال طلب الإعلان...", true);
 
   try {
-    const { error } = await db
-      .from("ad_campaigns")
-      .insert(campaign);
+    const result = await withTimeout(
+      db.from("ad_campaigns").insert(campaign),
+      15000,
+      "إرسال طلب الإعلان"
+    );
 
-    if (error) throw error;
+    if (result.error) throw result.error;
 
     showAdsMessage(
       isFree
         ? "تم إرسال طلب الإعلان المجاني. انتظر مراجعة الإدارة."
         : "تم إرسال طلب الإعلان الأسبوعي. انتظر مراجعة الإدارة وتأكيد الدفع.",
       true
-    );
-
-    adForm.reset();
-    updateAdForm();
-
-    await loadMyAds();
-
-  } catch (error) {
-    console.error("Ad submission error:", error);
-
-    if (
-      error.code === "23505" ||
-      (error.message && error.message.toLowerCase().includes("duplicate"))
-    ) {
-      hasUsedFreeTrial = true;
-      showAdsMessage("العرض المجاني متاح مرة واحدة فقط لكل تاجر.");
-    } else {
-      showAdsMessage("لم يتم إرسال الطلب: " + error.message);
-    }
-
-  } finally {
-    adSubmitBtn.disabled = false;
-  }
-});
-
-// تسجيل الخروج
-document.getElementById("logoutBtn").addEventListener("click", async () => {
-  const button = document.getElementById("logoutBtn");
-
-  button.disabled = true;
-  but
+  
