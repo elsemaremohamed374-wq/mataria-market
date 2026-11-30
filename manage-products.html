@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -10,7 +11,7 @@
 <script src="products.js"></script>
 
 <style>
-:root {
+:root{
   --green:#123d32;
   --green2:#1c5b49;
   --gold:#c6a15b;
@@ -21,20 +22,25 @@
   --border:#e5eae7;
   --red:#c94b4b;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   font-family:Arial,Tahoma,sans-serif;
   background:var(--bg);
   color:var(--text);
 }
+
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
+
 .topbar{
   background:var(--green);
   color:white;
   padding:18px 16px;
 }
+
 .topbar-inner{
   max-width:1100px;
   margin:auto;
@@ -43,7 +49,12 @@ button{cursor:pointer}
   align-items:center;
   gap:12px;
 }
-.brand{font-size:20px;font-weight:bold}
+
+.brand{
+  font-size:20px;
+  font-weight:bold;
+}
+
 .brand small{
   display:block;
   color:#d5e2dc;
@@ -51,6 +62,7 @@ button{cursor:pointer}
   margin-top:5px;
   font-weight:normal;
 }
+
 .back-link{
   color:white;
   text-decoration:none;
@@ -59,11 +71,13 @@ button{cursor:pointer}
   border-radius:9px;
   font-size:13px;
 }
+
 .container{
   max-width:1100px;
   margin:25px auto;
   padding:0 14px 40px;
 }
+
 .heading{
   display:flex;
   align-items:center;
@@ -72,8 +86,18 @@ button{cursor:pointer}
   flex-wrap:wrap;
   margin-bottom:20px;
 }
-.heading h1{font-size:23px;margin:0 0 7px}
-.heading p{margin:0;color:var(--muted);font-size:13px}
+
+.heading h1{
+  font-size:23px;
+  margin:0 0 7px;
+}
+
+.heading p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+
 .primary{
   background:var(--green);
   color:white;
@@ -82,7 +106,14 @@ button{cursor:pointer}
   padding:12px 17px;
   font-weight:bold;
 }
+
 .primary:hover{background:var(--green2)}
+
+.primary:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
 .secondary{
   background:#edf2ef;
   color:var(--green);
@@ -90,27 +121,43 @@ button{cursor:pointer}
   border-radius:9px;
   padding:11px 16px;
 }
+
 .stats{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:12px;
   margin-bottom:18px;
 }
+
 .stat{
   background:white;
   border:1px solid var(--border);
   border-radius:13px;
   padding:16px;
 }
-.stat span{display:block;color:var(--muted);font-size:13px}
-.stat strong{display:block;font-size:23px;margin-top:8px;color:var(--green)}
+
+.stat span{
+  display:block;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.stat strong{
+  display:block;
+  font-size:23px;
+  margin-top:8px;
+  color:var(--green);
+}
+
 .toolbar{
   display:flex;
   gap:10px;
   margin-bottom:15px;
   flex-wrap:wrap;
 }
-.toolbar input,.toolbar select{
+
+.toolbar input,
+.toolbar select{
   background:white;
   border:1px solid var(--border);
   border-radius:9px;
@@ -119,17 +166,20 @@ button{cursor:pointer}
   flex:1;
   outline:none;
 }
+
 .products{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
   gap:14px;
 }
+
 .product-card{
   background:white;
   border:1px solid var(--border);
   border-radius:13px;
   overflow:hidden;
 }
+
 .product-image{
   height:175px;
   background:#edf1ee;
@@ -137,14 +187,22 @@ button{cursor:pointer}
   align-items:center;
   justify-content:center;
 }
+
 .product-image img{
   width:100%;
   height:100%;
   object-fit:cover;
 }
+
 .no-image{font-size:42px}
+
 .product-info{padding:13px}
-.product-info h3{font-size:16px;margin:0 0 8px}
+
+.product-info h3{
+  font-size:16px;
+  margin:0 0 8px;
+}
+
 .description{
   color:var(--muted);
   font-size:12px;
@@ -152,7 +210,13 @@ button{cursor:pointer}
   min-height:32px;
   overflow-wrap:anywhere;
 }
-.price{font-weight:bold;color:var(--green);margin:10px 0}
+
+.price{
+  font-weight:bold;
+  color:var(--green);
+  margin:10px 0;
+}
+
 .status{
   display:inline-block;
   padding:5px 9px;
@@ -161,8 +225,18 @@ button{cursor:pointer}
   background:#e8f4ec;
   color:#267044;
 }
-.status.hidden{background:#f1eeee;color:#777}
-.actions{display:flex;gap:7px;margin-top:12px}
+
+.status.hidden{
+  background:#f1eeee;
+  color:#777;
+}
+
+.actions{
+  display:flex;
+  gap:7px;
+  margin-top:12px;
+}
+
 .actions button{
   flex:1;
   border:0;
@@ -170,9 +244,22 @@ button{cursor:pointer}
   padding:9px 5px;
   font-size:12px;
 }
-.edit-btn{background:#edf2ef;color:var(--green)}
-.toggle-btn{background:#fff4df;color:#8a641e}
-.delete-btn{background:#fbeaea;color:var(--red)}
+
+.edit-btn{
+  background:#edf2ef;
+  color:var(--green);
+}
+
+.toggle-btn{
+  background:#fff4df;
+  color:#8a641e;
+}
+
+.delete-btn{
+  background:#fbeaea;
+  color:var(--red);
+}
+
 .empty{
   background:white;
   border:1px dashed #cbd6d0;
@@ -182,7 +269,13 @@ button{cursor:pointer}
   color:var(--muted);
   grid-column:1/-1;
 }
-.empty strong{display:block;color:var(--text);margin-bottom:8px}
+
+.empty strong{
+  display:block;
+  color:var(--text);
+  margin-bottom:8px;
+}
+
 .form-panel{
   display:none;
   background:white;
@@ -191,17 +284,40 @@ button{cursor:pointer}
   padding:18px;
   margin-bottom:20px;
 }
-.form-panel.show{display:block}
-.form-panel h2{font-size:19px;margin:0 0 18px}
+
+.form-panel.show{
+  display:block;
+}
+
+.form-panel h2{
+  font-size:19px;
+  margin:0 0 18px;
+}
+
 .form-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:13px;
 }
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
-.field label{font-size:13px;font-weight:bold}
-.field input,.field textarea,.field select{
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+
+.field.full{
+  grid-column:1/-1;
+}
+
+.field label{
+  font-size:13px;
+  font-weight:bold;
+}
+
+.field input,
+.field textarea,
+.field select{
   width:100%;
   border:1px solid var(--border);
   border-radius:9px;
@@ -209,24 +325,45 @@ button{cursor:pointer}
   outline:none;
   background:#fff;
 }
-.field input:focus,.field textarea:focus,.field select:focus{
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus{
   border-color:var(--green);
 }
-.field textarea{min-height:90px;resize:vertical}
-.hint{font-size:11px;color:var(--muted)}
+
+.field textarea{
+  min-height:90px;
+  resize:vertical;
+}
+
+.hint{
+  font-size:11px;
+  color:var(--muted);
+}
+
 .preview{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
   margin-top:8px;
 }
+
 .preview img{
-  width:75px;height:75px;object-fit:cover;
-  border-radius:8px;border:1px solid var(--border);
+  width:75px;
+  height:75px;
+  object-fit:cover;
+  border-radius:8px;
+  border:1px solid var(--border);
 }
+
 .form-actions{
-  display:flex;gap:9px;margin-top:17px;flex-wrap:wrap
+  display:flex;
+  gap:9px;
+  margin-top:17px;
+  flex-wrap:wrap;
 }
+
 .message{
   padding:12px;
   border-radius:9px;
@@ -234,15 +371,45 @@ button{cursor:pointer}
   font-size:13px;
   display:none;
 }
-.message.error{display:block;background:#fbeaea;color:#a32e2e}
-.message.success{display:block;background:#e8f4ec;color:#267044}
-.loading{text-align:center;padding:35px;color:var(--muted)}
+
+.message.error{
+  display:block;
+  background:#fbeaea;
+  color:#a32e2e;
+}
+
+.message.success{
+  display:block;
+  background:#e8f4ec;
+  color:#267044;
+}
+
+.loading{
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+}
+
 @media(max-width:600px){
-  .stats{grid-template-columns:1fr 1fr}
-  .form-grid{grid-template-columns:1fr}
-  .field.full{grid-column:auto}
-  .heading h1{font-size:20px}
-  .topbar-inner{align-items:flex-start}
+  .stats{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .form-grid{
+    grid-template-columns:1fr;
+  }
+
+  .field.full{
+    grid-column:auto;
+  }
+
+  .heading h1{
+    font-size:20px;
+  }
+
+  .topbar-inner{
+    align-items:flex-start;
+  }
 }
 </style>
 </head>
@@ -255,7 +422,10 @@ button{cursor:pointer}
       سوق ماتاريا
       <small>لوحة إدارة المنتجات</small>
     </div>
-    <a class="back-link" href="my-store.html">العودة للوحة التاجر ←</a>
+
+    <a class="back-link" href="my-store.html">
+      العودة للوحة التاجر ←
+    </a>
   </div>
 </header>
 
@@ -266,48 +436,73 @@ button{cursor:pointer}
       <h1>إدارة المنتجات</h1>
       <p>أضف منتجات متجرك وعدّلها وتابع حالتها.</p>
     </div>
-    <button class="primary" id="openFormBtn" type="button">＋ إضافة منتج</button>
+
+    <button class="primary" id="openFormBtn" type="button">
+      ＋ إضافة منتج
+    </button>
   </div>
 
   <div id="message" class="message"></div>
 
   <section class="stats">
+
     <div class="stat">
       <span>كل المنتجات</span>
       <strong id="totalCount">0</strong>
     </div>
+
     <div class="stat">
       <span>المنتجات المنشورة</span>
       <strong id="publishedCount">0</strong>
     </div>
+
     <div class="stat">
       <span>المنتجات المخفية</span>
       <strong id="hiddenCount">0</strong>
     </div>
+
   </section>
 
   <section class="form-panel" id="formPanel">
+
     <h2 id="formTitle">إضافة منتج جديد</h2>
 
     <form id="productForm">
+
       <div class="form-grid">
 
         <div class="field full">
           <label for="productName">اسم المنتج *</label>
-          <input id="productName" type="text" required maxlength="150"
-                 placeholder="اكتب اسم المنتج">
+          <input
+            id="productName"
+            type="text"
+            required
+            maxlength="150"
+            placeholder="اكتب اسم المنتج"
+          >
         </div>
 
         <div class="field">
           <label for="productPrice">السعر بالجنيه *</label>
-          <input id="productPrice" type="number" min="0.01"
-                 step="0.01" required placeholder="مثال: 150">
+          <input
+            id="productPrice"
+            type="number"
+            min="0.01"
+            step="0.01"
+            required
+            placeholder="مثال: 150"
+          >
         </div>
 
         <div class="field">
           <label for="productOldPrice">السعر قبل الخصم</label>
-          <input id="productOldPrice" type="number" min="0"
-                 step="0.01" placeholder="اختياري">
+          <input
+            id="productOldPrice"
+            type="number"
+            min="0"
+            step="0.01"
+            placeholder="اختياري"
+          >
         </div>
 
         <div class="field full">
@@ -319,34 +514,69 @@ button{cursor:pointer}
 
         <div class="field full">
           <label for="productDescription">وصف المنتج</label>
-          <textarea id="productDescription"
-                    placeholder="اكتب وصفًا مختصرًا للمنتج"></textarea>
+          <textarea
+            id="productDescription"
+            placeholder="اكتب وصفًا مختصرًا للمنتج"
+          ></textarea>
         </div>
 
         <div class="field full">
           <label for="productImages">صور المنتج</label>
-          <input id="productImages" type="file"
-                 accept="image/*" multiple>
-          <span class="hint">يمكن اختيار 5 صور كحد أقصى. الصور القديمة تظل موجودة عند تعديل المنتج إذا لم تختر صورًا جديدة.</span>
+
+          <input
+            id="productImages"
+            type="file"
+            accept="image/*"
+            multiple
+          >
+
+          <span class="hint">
+            يمكن اختيار 5 صور كحد أقصى.
+          </span>
+
           <div class="preview" id="imagePreview"></div>
         </div>
 
       </div>
 
       <div class="form-actions">
-        <button class="primary" id="saveBtn" type="submit">حفظ المنتج</button>
-        <button class="secondary" id="cancelBtn" type="button">إلغاء</button>
+
+        <button
+          class="primary"
+          id="saveBtn"
+          type="submit"
+        >
+          حفظ المنتج
+        </button>
+
+        <button
+          class="secondary"
+          id="cancelBtn"
+          type="button"
+        >
+          إلغاء
+        </button>
+
       </div>
+
     </form>
+
   </section>
 
   <div class="toolbar">
-    <input id="searchInput" type="search" placeholder="ابحث عن منتج...">
+
+    <input
+      id="searchInput"
+      type="search"
+      placeholder="ابحث عن منتج..."
+    >
+
     <select id="filterStatus">
       <option value="all">كل الحالات</option>
       <option value="published">منشور</option>
       <option value="hidden">مخفي</option>
     </select>
+
   </div>
 
   <section class="products" id="productsContainer">
@@ -356,12 +586,16 @@ button{cursor:pointer}
 </main>
 
 <script>
+
 /* ======================================
-   إعداد الاتصال بقاعدة البيانات
+   إعداد Supabase
 ====================================== */
 
-const SUPABASE_URL = "https://stzfcqwmgtrstmrqpqhe.supabase.co";
-const SUPABASE_KEY = "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
+const SUPABASE_URL =
+  "https://stzfcqwmgtrstmrqpqhe.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
@@ -381,50 +615,67 @@ let oldImages = [];
 ====================================== */
 
 function showMessage(message, type = "success") {
+
   const box = $("message");
+
   box.textContent = message;
   box.className = "message " + type;
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 
   setTimeout(() => {
     box.className = "message";
-  }, 5000);
+  },5000);
 }
 
 /* ======================================
-   تجهيز الأقسام
+   تحميل الأقسام
 ====================================== */
 
 function loadCategories() {
+
   const select = $("productCategory");
-  select.innerHTML = '<option value="">اختر القسم</option>';
 
-  const categories = Array.isArray(window.ED_CATEGORIES)
-    ? window.ED_CATEGORIES
-    : [];
+  select.innerHTML =
+    '<option value="">اختر القسم</option>';
 
-  categories.forEach(category => {
-    const option = document.createElement("option");
-    option.value = category.id;
-    option.textContent = category.name;
-    select.appendChild(option);
-  });
+  let categories = [];
 
-  if (!categories.length) {
+  if (typeof ED_CATEGORIES !== "undefined") {
+    categories = ED_CATEGORIES;
+  }
+
+  if (!Array.isArray(categories) || !categories.length) {
     showMessage(
-      "تعذر تحميل الأقسام. تأكد أن ملف products.js موجود ويحتوي على ED_CATEGORIES.",
+      "تعذر تحميل الأقسام. تأكد من ملف products.js.",
       "error"
     );
+    return;
   }
+
+  categories.forEach(category => {
+
+    const option = document.createElement("option");
+
+    option.value = category.id;
+    option.textContent = category.name;
+
+    select.appendChild(option);
+
+  });
 }
 
 /* ======================================
-   تسجيل الدخول وبيانات المتجر
+   التحقق من الحساب والمتجر
 ====================================== */
 
 async function initializePage() {
+
   try {
+
     const {data,error} = await db.auth.getUser();
 
     if (error || !data.user) {
@@ -437,24 +688,37 @@ async function initializePage() {
     const {data:store,error:storeError} = await db
       .from("stores")
       .select("*")
-      .eq("owner_id", currentUser.id)
+      .eq("owner_id",currentUser.id)
       .maybeSingle();
 
     if (storeError) throw storeError;
 
     if (!store) {
-      showMessage("لم يتم العثور على متجرك. أكمل بيانات المتجر أولاً.", "error");
+
+      showMessage(
+        "لم يتم العثور على متجرك. أكمل بيانات المتجر أولاً.",
+        "error"
+      );
+
       $("productsContainer").innerHTML =
-        '<div class="empty"><strong>لا يوجد متجر مرتبط بحسابك</strong>ارجع إلى لوحة التاجر وأكمل بيانات المتجر.</div>';
+        '<div class="empty"><strong>لا يوجد متجر مرتبط بحسابك</strong>أكمل بيانات المتجر أولاً.</div>';
+
       return;
     }
 
     currentStore = store;
+
     await loadProducts();
 
-  } catch (error) {
+  } catch(error) {
+
     console.error(error);
-    showMessage("حدث خطأ أثناء تحميل بيانات المتجر: " + error.message, "error");
+
+    showMessage(
+      "حدث خطأ أثناء تحميل بيانات المتجر: " + error.message,
+      "error"
+    );
+
   }
 }
 
@@ -463,108 +727,177 @@ async function initializePage() {
 ====================================== */
 
 async function loadProducts() {
+
+  if (!currentUser || !currentStore) return;
+
   $("productsContainer").innerHTML =
     '<div class="loading">جاري تحميل المنتجات...</div>';
 
   const {data,error} = await db
     .from("products")
     .select("*")
-    .eq("store_id", currentStore.id)
-    .eq("owner_id", currentUser.id)
-    .order("created_at", {ascending:false});
+    .eq("store_id",currentStore.id)
+    .eq("owner_id",currentUser.id)
+    .order("created_at",{ascending:false});
 
   if (error) {
+
     console.error(error);
-    showMessage("تعذر تحميل المنتجات: " + error.message, "error");
+
+    showMessage(
+      "تعذر تحميل المنتجات: " + error.message,
+      "error"
+    );
+
     $("productsContainer").innerHTML =
       '<div class="empty">حدث خطأ أثناء تحميل المنتجات.</div>';
+
     return;
   }
 
   products = data || [];
+
   renderProducts();
 }
 
 /* ======================================
-   عرض المنتجات
+   حماية النصوص المعروضة
 ====================================== */
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
+
+  return String(value ?? "").replace(/[&<>"']/g,char => ({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
     "'":"&#039;"
   })[char]);
+
 }
 
+/* ======================================
+   قراءة صور المنتج
+====================================== */
+
 function getImages(product) {
-  if (Array.isArray(product.images)) return product.images;
+
+  if (Array.isArray(product.images)) {
+    return product.images;
+  }
+
   if (typeof product.images === "string" && product.images) {
+
     try {
+
       const parsed = JSON.parse(product.images);
-      return Array.isArray(parsed) ? parsed : [product.images];
+
+      return Array.isArray(parsed)
+        ? parsed
+        : [product.images];
+
     } catch {
+
       return [product.images];
+
     }
   }
+
   return [];
 }
 
+/* ======================================
+   عرض المنتجات
+====================================== */
+
 function renderProducts() {
-  const search = $("searchInput").value.trim().toLowerCase();
-  const status = $("filterStatus").value;
+
+  const search =
+    $("searchInput").value.trim().toLowerCase();
+
+  const status =
+    $("filterStatus").value;
 
   const filtered = products.filter(product => {
-    const matchesName = String(product.name || "")
-      .toLowerCase().includes(search);
+
+    const matchesName =
+      String(product.name || "")
+      .toLowerCase()
+      .includes(search);
 
     const matchesStatus =
       status === "all" || product.status === status;
 
     return matchesName && matchesStatus;
+
   });
 
   $("totalCount").textContent = products.length;
+
   $("publishedCount").textContent =
     products.filter(p => p.status === "published").length;
+
   $("hiddenCount").textContent =
     products.filter(p => p.status === "hidden").length;
 
   const container = $("productsContainer");
 
   if (!filtered.length) {
+
     container.innerHTML = `
       <div class="empty">
-        <strong>${search ? "لا توجد نتائج مطابقة" : "لا توجد منتجات حتى الآن"}</strong>
-        ${search ? "جرّب البحث باسم آخر." : "ابدأ بإضافة أول منتج إلى متجرك."}
-        ${!search ? '<br><br><button class="primary" id="emptyAddBtn" type="button">＋ إضافة أول منتج</button>' : ""}
-      </div>`;
+
+        <strong>
+          ${search ? "لا توجد نتائج مطابقة" : "لا توجد منتجات حتى الآن"}
+        </strong>
+
+        ${search
+          ? "جرّب البحث باسم آخر."
+          : "ابدأ بإضافة أول منتج إلى متجرك."
+        }
+
+        ${!search
+          ? '<br><br><button class="primary" id="emptyAddBtn" type="button">＋ إضافة أول منتج</button>'
+          : ""
+        }
+
+      </div>
+    `;
 
     const emptyButton = $("emptyAddBtn");
+
     if (emptyButton) {
-      emptyButton.addEventListener("click", () => openForm());
+      emptyButton.addEventListener("click",openForm);
     }
+
     return;
   }
 
   container.innerHTML = filtered.map(product => {
+
     const images = getImages(product);
+
     const image = images[0] || "";
-    const isPublished = product.status === "published";
+
+    const isPublished =
+      product.status === "published";
 
     return `
+
       <article class="product-card">
+
         <div class="product-image">
+
           ${
             image
             ? `<img src="${escapeHTML(image)}" alt="${escapeHTML(product.name)}">`
             : '<span class="no-image">📦</span>'
           }
+
         </div>
 
         <div class="product-info">
+
           <h3>${escapeHTML(product.name)}</h3>
 
           <div class="description">
@@ -580,32 +913,56 @@ function renderProducts() {
           </span>
 
           <div class="actions">
-            <button class="edit-btn" type="button"
-              data-action="edit" data-id="${escapeHTML(product.id)}">تعديل</button>
 
-            <button class="toggle-btn" type="button"
-              data-action="toggle" data-id="${escapeHTML(product.id)}">
+            <button
+              class="edit-btn"
+              type="button"
+              data-action="edit"
+              data-id="${escapeHTML(product.id)}"
+            >تعديل</button>
+
+            <button
+              class="toggle-btn"
+              type="button"
+              data-action="toggle"
+              data-id="${escapeHTML(product.id)}"
+            >
               ${isPublished ? "إخفاء" : "نشر"}
             </button>
 
-            <button class="delete-btn" type="button"
-              data-action="delete" data-id="${escapeHTML(product.id)}">حذف</button>
+            <button
+              class="delete-btn"
+              type="button"
+              data-action="delete"
+              data-id="${escapeHTML(product.id)}"
+            >حذف</button>
+
           </div>
+
         </div>
+
       </article>
+
     `;
+
   }).join("");
+
 }
 
 /* ======================================
-   فتح وإغلاق نموذج المنتج
+   فتح نموذج إضافة أو تعديل المنتج
 ====================================== */
 
 function openForm(product = null) {
+
   editingProduct = product;
-  oldImages = product ? getImages(product) : [];
+
+  oldImages = product
+    ? getImages(product)
+    : [];
 
   $("formPanel").classList.add("show");
+
   $("formTitle").textContent =
     product ? "تعديل المنتج" : "إضافة منتج جديد";
 
@@ -613,82 +970,133 @@ function openForm(product = null) {
     product ? "حفظ التعديلات" : "حفظ المنتج";
 
   $("productForm").reset();
+
   $("imagePreview").innerHTML = "";
 
   if (product) {
-    $("productName").value = product.name || "";
-    $("productPrice").value = product.price || "";
-    $("productOldPrice").value = product.old_price || "";
-    $("productCategory").value = product.category || "";
-    $("productDescription").value = product.description || "";
+
+    $("productName").value =
+      product.name || "";
+
+    $("productPrice").value =
+      product.price || "";
+
+    $("productOldPrice").value =
+      product.old_price || "";
+
+    $("productCategory").value =
+      product.category || "";
+
+    $("productDescription").value =
+      product.description || "";
 
     oldImages.forEach(url => {
+
       const img = document.createElement("img");
+
       img.src = url;
       img.alt = "صورة حالية";
+
       $("imagePreview").appendChild(img);
+
     });
+
   }
 
-  $("formPanel").scrollIntoView({behavior:"smooth"});
+  $("formPanel").scrollIntoView({
+    behavior:"smooth"
+  });
+
 }
 
+/* ======================================
+   إغلاق النموذج
+====================================== */
+
 function closeForm() {
+
   $("formPanel").classList.remove("show");
+
   $("productForm").reset();
+
   $("imagePreview").innerHTML = "";
+
   editingProduct = null;
+
   oldImages = [];
+
 }
 
 /* ======================================
    معاينة الصور
 ====================================== */
 
-$("productImages").addEventListener("change", function() {
+$("productImages").addEventListener("change",function() {
+
   const files = Array.from(this.files || []);
 
   $("imagePreview").innerHTML = "";
 
   if (files.length > 5) {
-    showMessage("اختر 5 صور كحد أقصى.", "error");
+
+    showMessage(
+      "اختر 5 صور كحد أقصى.",
+      "error"
+    );
+
     this.value = "";
+
     return;
   }
 
   oldImages.forEach(url => {
+
     const img = document.createElement("img");
+
     img.src = url;
     img.alt = "صورة حالية";
+
     $("imagePreview").appendChild(img);
+
   });
 
   files.forEach(file => {
+
     if (!file.type.startsWith("image/")) return;
 
     const img = document.createElement("img");
+
     img.src = URL.createObjectURL(file);
     img.alt = "معاينة الصورة";
+
     $("imagePreview").appendChild(img);
+
   });
+
 });
 
 /* ======================================
-   رفع الصور إلى Supabase Storage
+   رفع الصور
 ====================================== */
 
 async function uploadImages(files) {
+
   const uploadedUrls = [];
 
   for (const file of files) {
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+
+    const safeName =
+      file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
     const path =
-      currentUser.id + "/" + Date.now() + "-" +
-      Math.random().toString(36).slice(2) + "-" + safeName;
+      currentUser.id + "/" +
+      Date.now() + "-" +
+      Math.random().toString(36).slice(2) +
+      "-" + safeName;
 
     const {error} = await db.storage
       .from("product-images")
-      .upload(path, file, {
+      .upload(path,file,{
         cacheControl:"3600",
         upsert:false
       });
@@ -700,124 +1108,41 @@ async function uploadImages(files) {
       .getPublicUrl(path);
 
     uploadedUrls.push(data.publicUrl);
+
   }
 
   return uploadedUrls;
+
 }
 
 /* ======================================
-   حفظ المنتج (إضافة أو تعديل)
+   حفظ المنتج
 ====================================== */
 
 async function saveProduct(event) {
+
   event.preventDefault();
 
-  const name = $("productName").value.trim();
-  const price = Number($("productPrice").value);
-  const oldPriceValue = $("productOldPrice").value;
-  const oldPrice = oldPriceValue === "" ? null : Number(oldPriceValue);
-  const category = $("productCategory").value;
-  const description = $("productDescription").value.trim();
-  const files = Array.from($("productImages").files || []);
+  if (!currentUser || !currentStore) {
 
-  if (!name || !category || !Number.isFinite(price) || price <= 0) {
-    showMessage("من فضلك أدخل اسم المنتج والسعر واختر القسم.", "error");
+    showMessage(
+      "انتظر حتى يتم تحميل بيانات المتجر.",
+      "error"
+    );
+
     return;
   }
 
-  if (oldPrice !== null && (!Number.isFinite(oldPrice) || oldPrice < 0)) {
-    showMessage("السعر قبل الخصم غير صحيح.", "error");
-    return;
-  }
+  const name =
+    $("productName").value.trim();
 
-  if (files.length > 5) {
-    showMessage("يمكن رفع 5 صور كحد أقصى.", "error");
-    return;
-  }
+  const price =
+    Number($("productPrice").value);
 
-  const saveButton = $("saveBtn");
-  const originalText = saveButton.textContent;
-  saveButton.disabled = true;
-  saveButton.textContent = "جاري الحفظ...";
+  const oldPriceValue =
+    $("productOldPrice").value;
 
-  try {
-    let imageUrls = editingProduct ? [...oldImages] : [];
-
-    if (files.length) {
-      const newUrls = await uploadImages(files);
-      imageUrls = newUrls;
-    }
-
-    const productData = {
-      
-  } catch (error) {
-    console.error(error);
-    showMessage("لم يتم حفظ المنتج: " + error.message, "error");
-  } finally {
-    saveButton.disabled = false;
-    saveButton.textContent = editingProduct
-      ? "حفظ التعديلات"
-      : originalText;
-  }
-}
-
-function toggleProductStatus(product) {
-  const newStatus =
-    product.status === "published" ? "hidden" : "published";
-
-  db.from("products")
-    .update({status: newStatus})
-    .eq("id", product.id)
-    .eq("owner_id", currentUser.id)
-    .eq("store_id", currentStore.id)
-    .then(async ({error}) => {
-      if (error) {
-        showMessage(error.message, "error");
-        return;
-      }
-      await loadProducts();
-    });
-}
-
-async function deleteProduct(product) {
-  if (!confirm("هل تريد حذف هذا المنتج؟")) return;
-
-  const {error} = await db.from("products")
-    .delete()
-    .eq("id", product.id)
-    .eq("owner_id", currentUser.id)
-    .eq("store_id", currentStore.id);
-
-  if (error) {
-    showMessage(error.message, "error");
-    return;
-  }
-
-  await loadProducts();
-}
-
-$("openFormBtn").addEventListener("click", () => openForm());
-$("cancelBtn").addEventListener("click", closeForm);
-$("productForm").addEventListener("submit", saveProduct);
-$("searchInput").addEventListener("input", renderProducts);
-$("filterStatus").addEventListener("change", renderProducts);
-
-$("productsContainer").addEventListener("click", event => {
-  const button = event.target.closest("[data-action]");
-  if (!button) return;
-
-  const product = products.find(
-    p => String(p.id) === button.dataset.id
-  );
-  if (!product) return;
-
-  if (button.dataset.action === "edit") openForm(product);
-  if (button.dataset.action === "toggle") toggleProductStatus(product);
-  if (button.dataset.action === "delete") deleteProduct(product);
-});
-
-loadCategories();
-initializePage();
-</script>
-</body>
-</html>
+  const oldPrice =
+    oldPriceValue === ""
+      ? null
+      :
