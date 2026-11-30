@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -53,7 +54,6 @@ header{
 }
 
 .logo span{color:var(--gold)}
-
 .nav-label{color:var(--muted);font-size:13px}
 
 main{padding:25px 0 45px}
@@ -343,6 +343,8 @@ main{padding:25px 0 45px}
 .status.active{background:#e4f4e8;color:#176b37}
 .status.rejected{background:#fcebea;color:#a33131}
 .status.pending,.status.pending_payment{background:#fff4df;color:#926117}
+.status.approved{background:#e8efff;color:#315a9a}
+.status.completed{background:#eee;color:#666}
 
 .no-ads{color:var(--muted);font-size:13px;line-height:1.8}
 
@@ -563,7 +565,7 @@ footer{
 
     <div class="actions">
       <a class="home-link" href="index.html">← العودة إلى الصفحة الرئيسية</a>
-      <button class="logout" id="logoutBtn">تسجيل الخروج</button>
+      <button class="logout" id="logoutBtn" type="button">تسجيل الخروج</button>
     </div>
 
   </div>
@@ -589,11 +591,35 @@ const paymentReference = document.getElementById("paymentReference");
 const adSubmitBtn = document.getElementById("adSubmitBtn");
 const adsMessage = document.getElementById("adsMessage");
 const myAds = document.getElementById("myAds");
+const logoutBtn = document.getElementById("logoutBtn");
 
 let db = null;
 let currentUser = null;
 let currentStore = null;
 let hasUsedFreeTrial = false;
+
+/* إنشاء اتصال Supabase */
+try {
+  if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    throw new Error("مكتبة Supabase لم يتم تحميلها.");
+  }
+
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    }
+  );
+
+} catch (error) {
+  console.error("Supabase initialization error:", error);
+  showMessage("تعذر الاتصال بخدمة قاعدة البيانات. حدّث الصفحة وتأكد من الإنترنت.");
+}
 
 /* منع الانتظار إلى ما لا نهاية */
 function withTimeout(promise, milliseconds, label) {
@@ -601,7 +627,9 @@ function withTimeout(promise, milliseconds, label) {
 
   const timeout = new Promise((resolve, reject) => {
     timer = setTimeout(() => {
-      reject(new Error(label + " - انتهت مهلة الاتصال. تحقق من الإنترنت وحاول مرة أخرى."));
+      reject(new Error(
+        label + " - انتهت مهلة الاتصال. تحقق من الإنترنت وحاول مرة أخرى."
+      ));
     }, milliseconds);
   });
 
@@ -626,12 +654,18 @@ function updateAdForm() {
   paymentFields.hidden = !isWeekly;
   paymentReference.required = false;
 
-  adSubmitBtn.textContent = isWeekly
-    ? "إرسال طلب الإعلان الأسبوعي - 100 جنيه"
-    : "طلب الإعلان المجاني لمدة 3 أيام";
+  const freeOption = adPlan.querySelector('option[value="free_trial"]');
+
+  if (freeOption) {
+    freeOption.disabled = hasUsedFreeTrial;
+  }
 
   if (hasUsedFreeTrial && !isWeekly) {
     adSubmitBtn.textContent = "العرض المجاني مستخدم بالفعل";
+  } else {
+    adSubmitBtn.textContent = isWeekly
+      ? "إرسال طلب الإعلان الأسبوعي - 100 جنيه"
+      : "طلب الإعلان المجاني لمدة 3 أيام";
   }
 }
 
@@ -721,7 +755,12 @@ async function loadMyAds() {
       title.textContent = planText(item.plan);
 
       const status = document.createElement("span");
-      status.className = "status " + item.status;
+      status.className = "status";
+
+      if (["active", "rejected", "pending", "pending_payment", "approved", "completed"].includes(item.status)) {
+        status.classList.add(item.status);
+      }
+
       status.textContent = statusText(item.status);
 
       top.append(title, status);
@@ -729,7 +768,7 @@ async function loadMyAds() {
       const details = document.createElement("p");
 
       details.textContent =
-        "السعر: " + item.amount + " جنيه" +
+        "السعر: " + (item.amount ?? 0) + " جنيه" +
         " | طريقة الدفع: " + methodText(item.payment_method) +
         " | تاريخ الطلب: " + formatDate(item.created_at) +
         " | بداية الإعلان: " + formatDate(item.starts_at) +
@@ -753,8 +792,8 @@ async function loadMerchantDashboard() {
   dashboard.hidden = true;
 
   try {
-    if (!window.supabase || !window.supabase.createClient) {
-      throw new Error("مكتبة Supabase لم يتم تحميلها. تحقق من اتصال الإنترنت.");
+    if (!db) {
+      throw new Error("لم يتم إنشاء اتصال Supabase. تحقق من تحميل المكتبة.");
     }
 
     const authResult = await withTimeout(
@@ -826,7 +865,7 @@ async function loadMerchantDashboard() {
 
     updateAdForm();
 
-    loadMyAds();
+    await loadMyAds();
 
   } catch (error) {
     console.error("Merchant dashboard error:", error);
@@ -842,52 +881,12 @@ async function loadMerchantDashboard() {
 adForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  if (!currentUser || !currentStore) {
-    showAdsMessage("تعذر التحقق من حسابك أو متجرك.");
+  if (!currentUser || !currentStore || !db) {
+    showAdsMessage("تعذر التحقق من حسابك أو متجرك. حدّث الصفحة وحاول مرة أخرى.");
     return;
   }
 
   const plan = adPlan.value;
   const isFree = plan === "free_trial";
 
-  if (isFree && hasUsedFreeTrial) {
-    showAdsMessage("لقد استخدمت العرض المجاني من قبل. يمكنك طلب الإعلان الأسبوعي.");
-    return;
-  }
-
-  const method = isFree ? null : paymentMethod.value;
-
-  const reference = isFree
-    ? null
-    : paymentReference.value.trim() || null;
-
-  const campaign = {
-    owner_id: currentUser.id,
-    store_id: currentStore.id,
-    target_type: "store",
-    target_id: currentStore.id,
-    plan: plan,
-    amount: isFree ? 0 : 100,
-    payment_method: method,
-    payment_reference: reference,
-    status: isFree ? "pending" : "pending_payment"
-  };
-
-  adSubmitBtn.disabled = true;
-  showAdsMessage("جاري إرسال طلب الإعلان...", true);
-
-  try {
-    const result = await withTimeout(
-      db.from("ad_campaigns").insert(campaign),
-      15000,
-      "إرسال طلب الإعلان"
-    );
-
-    if (result.error) throw result.error;
-
-    showAdsMessage(
-      isFree
-        ? "تم إرسال طلب الإعلان المجاني. انتظر مراجعة الإدارة."
-        : "تم إرسال طلب الإعلان الأسبوعي. انتظر مراجعة الإدارة وتأكيد الدفع.",
-      true
-  
+  i
