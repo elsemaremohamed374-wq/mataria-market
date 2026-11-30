@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -25,6 +24,7 @@ button{border:0;border-radius:9px;padding:13px 18px;font-size:15px;font-weight:b
 .danger{background:#fff0ed;color:#b3261e}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
 .actions a{flex:1;text-decoration:none;text-align:center;background:#e7f0eb;color:#07513d;padding:13px;border-radius:9px;font-weight:bold}
+.manage-link{display:block;text-decoration:none;text-align:center;background:#07513d;color:white;padding:15px;border-radius:10px;font-weight:bold;margin-top:15px}
 #message{line-height:1.7;text-align:center}
 .muted{color:#777;font-size:13px;line-height:1.7}
 </style>
@@ -72,9 +72,20 @@ button{border:0;border-radius:9px;padding:13px 18px;font-size:15px;font-weight:b
   </section>
 
   <section class="card">
+    <h2>إدارة المنتجات</h2>
+    <p class="muted">
+      من هنا هتقدر تضيف منتجات متجرك وتتحكم في الأسعار والصور والأقسام.
+    </p>
+
+    <a class="manage-link" href="manage-products.html">
+      إدارة المنتجات
+    </a>
+  </section>
+
+  <section class="card">
     <h2>إدارة المتجر</h2>
     <p class="muted">
-      قريبًا سنضيف هنا إدارة المنتجات والصور والأسعار والطلبات.
+      يمكنك تعديل بيانات متجرك من القسم الموجود بالأعلى.
     </p>
     <button class="danger" onclick="logout()">تسجيل الخروج</button>
   </section>
