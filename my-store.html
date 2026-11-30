@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#063b30">
+<title>لوحة تحكم متجري | سوق ماتاريا</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f6f3;color:#17352d}
+header{background:#063b30;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:23px}
+header p{margin:8px 0 0;color:#d6e8df}
+.container{max-width:650px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:16px;box-shadow:0 5px 22px #0000000c;margin-bottom:18px}
+h2{color:#07513d;margin-top:0}
+label{display:block;font-weight:bold;margin:15px 0 7px}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+textarea{min-height:100px;resize:vertical}
+button{border:0;border-radius:9px;padding:13px 18px;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{background:#07513d;color:white;width:100%;margin-top:20px}
+.secondary{background:#e7f0eb;color:#07513d}
+.danger{background:#fff0ed;color:#b3261e}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.actions a{flex:1;text-decoration:none;text-align:center;background:#e7f0eb;color:#07513d;padding:13px;border-radius:9px;font-weight:bold}
+#message{line-height:1.7;text-align:center}
+.muted{color:#777;font-size:13px;line-height:1.7}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>سوق ماتاريا</h1>
+  <p>لوحة تحكم التاجر</p>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h2 id="welcome">متجري</h2>
+    <p class="muted">هنا تقدر تراجع بيانات متجرك وتعدّلها.</p>
+    <p id="message">جاري تحميل بيانات المتجر...</p>
+  </section>
+
+  <section class="card" id="storeCard" hidden>
+    <h2>بيانات المتجر</h2>
+
+    <form id="storeForm">
+      <label for="storeName">اسم المتجر</label>
+      <input id="storeName" required maxlength="100">
+
+      <label for="description">وصف المتجر</label>
+      <textarea id="description" maxlength="1000"></textarea>
+
+      <label for="city">المدينة</label>
+      <input id="city" maxlength="100">
+
+      <label for="address">العنوان</label>
+      <input id="address" maxlength="250">
+
+      <button class="primary" id="saveBtn" type="submit">
+        حفظ التعديلات
+      </button>
+    </form>
+
+    <div class="actions">
+      <a href="index.html">الصفحة الرئيسية</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>إدارة المتجر</h2>
+    <p class="muted">
+      قريبًا سنضيف هنا إدارة المنتجات والصور والأسعار والطلبات.
+    </p>
+    <button class="danger" onclick="logout()">تسجيل الخروج</button>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://stzfcqwmgtrstmrqpqhe.supabase.co";
+const SUPABASE_KEY = "sb_publishable_yw2baNUOBpqws284lwSiBw_8EZv1LuV";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const message = document.getElementById("message");
+const storeCard = document.getElementById("storeCard");
+const saveBtn = document.getElementById("saveBtn");
+
+let storeId = null;
+
+function showMessage(text, success = false) {
+  message.textContent = text;
+  message.style.color = success ? "#08734f" : "#b3261e";
+}
+
+async function loadStore() {
+  try {
+    const { data: auth, error: authError } =
+      await db.auth.getUser();
+
+    if (authError || !auth.user) {
+      window.location.href = "auth.html";
+      return;
+    }
+
+    const { data: store, error } = await db
+      .from("stores")
+      .select("id,owner_id,store_name,description,city,address")
+      .eq("owner_id", auth.user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!store) {
+      showMessage("لم نعثر على متجر مرتبط بحسابك.");
+      return;
+    }
+
+    storeId = store.id;
+
+    document.getElementById("welcome").textContent =
+      "مرحبًا بك في متجر " + store.store_name;
+
+    document.getElementById("storeName").value =
+      store.store_name || "";
+
+    document.getElementById("description").value =
+      store.description || "";
+
+    document.getElementById("city").value =
+      store.city || "المطرية";
+
+    document.getElementById("address").value =
+      store.address || "";
+
+    storeCard.hidden = false;
+    showMessage("تم تحميل بيانات متجرك بنجاح.", true);
+
+  } catch (error) {
+    showMessage("تعذر تحميل المتجر: " + error.message);
+  }
+}
+
+document.getElementById("storeForm").addEventListener(
+  "submit",
+  async function(event) {
+    event.preventDefault();
+
+    if (!storeId) return;
+
+    saveBtn.disabled = true;
+    showMessage("جاري حفظ التعديلات...", true);
+
+    try {
+      const { data: auth, error: authError } =
+        await db.auth.getUser();
+
+      if (authError || !auth.user) {
+        throw new Error("انتهت جلسة الدخول. سجّل الدخول مرة أخرى.");
+      }
+
+      const updates = {
+        store_name: document.getElementById("storeName").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        address: document.getElementById("address").value.trim()
+      };
+
+      if (!updates.store_name) {
+        throw new Error("اكتب اسم المتجر.");
+      }
+
+      const { error } = await db
+        .from("stores")
+        .update(updates)
+        .eq("id", storeId)
+        .eq("owner_id", auth.user.id);
+
+      if (error) throw error;
+
+      document.getElementById("welcome").textContent =
+        "مرحبًا بك في متجر " + updates.store_name;
+
+      showMessage("تم حفظ تعديلات متجرك بنجاح.", true);
+
+    } catch (error) {
+      showMessage("لم يتم الحفظ: " + error.message);
+    } finally {
+      saveBtn.disabled = false;
+    }
+  }
+);
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showMessage("تعذر تسجيل الخروج: " + error.message);
+    return;
+  }
+
+  window.location.href = "auth.html";
+}
+
+loadStore();
+</script>
+
+</body>
+</html>
